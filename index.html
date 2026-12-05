@@ -1,0 +1,778 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<!-- Lucide icons license
+ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+—-
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="体验 AI 健康助手的今日运动安排、健康咨询、营养分析和环境管理。">
+  <meta name="theme-color" content="#f5f8fc">
+  <title>AI 健康助手</title>
+  <style>/*! tailwindcss v4.3.5 | MIT License | https://tailwindcss.com */
+@layer properties{@supports (((-webkit-hyphens:none)) and (not (margin-trim:block))) or ((-moz-orient:inline) and (not (color:rgb(from red r g b)))){*,:before,:after,::backdrop{--tw-space-y-reverse:0;--tw-border-style:solid;--tw-leading:initial;--tw-font-weight:initial;--tw-ordinal:initial;--tw-slashed-zero:initial;--tw-numeric-figure:initial;--tw-numeric-spacing:initial;--tw-numeric-fraction:initial}}}@layer theme{:root,:host{--font-sans:system-ui, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;--font-mono:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;--color-white:#fff;--spacing:.25rem;--text-xs:.75rem;--text-xs--line-height:calc(1 / .75);--text-sm:.875rem;--text-sm--line-height:calc(1.25 / .875);--text-lg:1.125rem;--text-lg--line-height:calc(1.75 / 1.125);--text-xl:1.25rem;--text-xl--line-height:calc(1.75 / 1.25);--text-2xl:1.5rem;--text-2xl--line-height:calc(2 / 1.5);--text-4xl:2.25rem;--text-4xl--line-height:calc(2.5 / 2.25);--font-weight-medium:500;--font-weight-semibold:600;--font-weight-bold:700;--default-font-family:var(--font-sans);--default-mono-font-family:var(--font-mono);--color-brand:#2855b8;--color-ink:#182940;--color-muted:#465873;--color-line:#d6e0ee;--color-canvas:#f5f8fc}}@layer base{*,:after,:before,::backdrop{box-sizing:border-box;border:0 solid;margin:0;padding:0}::file-selector-button{box-sizing:border-box;border:0 solid;margin:0;padding:0}html,:host{-webkit-text-size-adjust:100%;tab-size:4;line-height:1.5;font-family:var(--default-font-family,-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji");font-feature-settings:var(--default-font-feature-settings,normal);font-variation-settings:var(--default-font-variation-settings,normal);-webkit-tap-highlight-color:transparent}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;-webkit-text-decoration:inherit;-webkit-text-decoration:inherit;-webkit-text-decoration:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,samp,pre{font-family:var(--default-mono-font-family,ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace);font-feature-settings:var(--default-mono-font-feature-settings,normal);font-variation-settings:var(--default-mono-font-variation-settings,normal);font-size:1em}small{font-size:80%}sub,sup{vertical-align:baseline;font-size:75%;line-height:0;position:relative}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}:-moz-focusring:where(:not(iframe)){outline:auto}progress{vertical-align:baseline}summary{display:list-item}ol,ul,menu{list-style:none}img,svg,video,canvas,audio,iframe,embed,object{vertical-align:middle;display:block}img,video{max-width:100%;height:auto}button,input,select,optgroup,textarea{font:inherit;font-feature-settings:inherit;font-variation-settings:inherit;letter-spacing:inherit;color:inherit;opacity:1;background-color:#0000;border-radius:0}::file-selector-button{font:inherit;font-feature-settings:inherit;font-variation-settings:inherit;letter-spacing:inherit;color:inherit;opacity:1;background-color:#0000;border-radius:0}:where(select:is([multiple],[size])) optgroup{font-weight:bolder}:where(select:is([multiple],[size])) optgroup option{padding-inline-start:20px}::file-selector-button{margin-inline-end:4px}::placeholder{opacity:1}@supports (not ((-webkit-appearance:-apple-pay-button))) or (contain-intrinsic-size:1px){::placeholder{color:currentColor}@supports (color:color-mix(in lab, red, red)){::placeholder{color:color-mix(in oklab, currentcolor 50%, transparent)}}}textarea{resize:vertical}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-date-and-time-value{min-height:1lh;text-align:inherit}::-webkit-datetime-edit{display:inline-flex}::-webkit-datetime-edit-fields-wrapper{padding:0}::-webkit-datetime-edit{padding-block:0}::-webkit-datetime-edit-year-field{padding-block:0}::-webkit-datetime-edit-month-field{padding-block:0}::-webkit-datetime-edit-day-field{padding-block:0}::-webkit-datetime-edit-hour-field{padding-block:0}::-webkit-datetime-edit-minute-field{padding-block:0}::-webkit-datetime-edit-second-field{padding-block:0}::-webkit-datetime-edit-millisecond-field{padding-block:0}::-webkit-datetime-edit-meridiem-field{padding-block:0}::-webkit-calendar-picker-indicator{line-height:1}:-moz-ui-invalid{box-shadow:none}button,input:where([type=button],[type=reset],[type=submit]){appearance:button}::file-selector-button{appearance:button}::-webkit-inner-spin-button{height:auto}::-webkit-outer-spin-button{height:auto}[hidden]:where(:not([hidden=until-found])){display:none!important}body{color:var(--color-ink);background:var(--color-canvas)}button,a,input,select,textarea,summary{-webkit-tap-highlight-color:transparent}:focus-visible{outline:2px solid var(--color-brand);outline-offset:2px}a,button:not(:disabled),summary{cursor:pointer}input,select,textarea{scroll-margin-bottom:24px}[hidden]{display:none!important}}@layer components{.site-header{border-bottom:1px solid var(--color-line);background:#fff}.wrap{width:100%;max-width:560px;margin-inline:auto;padding-inline:16px}@media (min-width:768px){.wrap{padding-inline:24px}}.card{border:1px solid var(--color-line);background:#fff;border-radius:12px;padding:16px}.hero{isolation:isolate;background:#e7eefc;border:1px solid #cfdef7;border-radius:16px;padding:20px;position:relative;overflow:hidden}.hero-art{z-index:-1;pointer-events:none;width:45%;height:155px;position:absolute;inset:0 0 auto auto}.hero-art .orbit{border:1px solid #d2e0f8;border-radius:100%;width:178px;height:178px;position:absolute;top:-22px;right:-6px}.hero-art .orbit:nth-child(2){width:139px;height:139px;top:-2px;right:13px}.hero-art .tile{color:#3967c4;background:#f4f8ff;border:1px solid #ccdcf8;border-radius:19px;place-items:center;width:92px;height:74px;display:grid;position:absolute;top:32px;right:31px;transform:rotate(-9deg);box-shadow:0 10px 22px #2855b81a}.hero-art .tile svg{stroke-width:1.45px;width:44px;height:44px}.action{text-align:center;border:1px solid #0000;border-radius:10px;justify-content:center;align-items:center;gap:8px;min-height:44px;padding:9px 14px;font-size:1rem;font-weight:600;line-height:1.5;transition:background-color .17s,border-color .17s;display:inline-flex}.primary{color:#fff;background:#2855b8}.primary:hover{background:#214aab}.primary:active{background:#1d4298}.secondary{color:#2855b8;background:#fff;border-color:#7a8ba3}.secondary:hover,.text-action:hover{background:#edf3ff}.text-action{color:#2855b8}.action:disabled{color:#465873;background:#edf1f7;border-color:#d6e0ee}.field{background:#fff;border:1px solid #7a8ba3;border-radius:10px;width:100%;min-height:46px;padding:10px 12px;font-size:1rem}select.field{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%23465873' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-position:right 12px center;background-repeat:no-repeat;padding-right:36px}.field[aria-invalid=true]{border-color:#922f36}.icon-box{width:40px;height:40px;color:var(--color-brand);background:#e7eefc;border-radius:10px;flex:0 0 40px;place-items:center;display:grid}.icon-box svg{width:20px;height:20px}.scenario{border:1px solid var(--color-line);text-align:left;background:#fff;border-radius:12px;align-items:center;gap:12px;min-width:0;min-height:76px;padding:10px 12px;font-size:.875rem;display:flex}.scenario:hover,.entry:hover{background:#fafdff;border-color:#7a8ba3}.entry{border:1px solid var(--color-line);text-align:left;background:#fff;border-radius:12px;align-items:center;gap:12px;width:100%;min-height:64px;padding:10px 12px;display:flex}.notice{color:#214692;background:#e7eefc;border-radius:12px;padding:12px 14px}.success{color:#146347;background:#e7f5ee}.warning{color:#795000;background:#fff3da}.danger{color:#922f36;background:#fff0f0}.tag{border-radius:999px;align-items:center;padding:3px 9px;font-size:.875rem;font-weight:600;display:inline-flex}.timer-track{accent-color:#2855b8;width:100%;height:7px}.timer-track::-webkit-progress-bar{background:#e7eefc;border-radius:100px}.timer-track::-webkit-progress-value{background:#2855b8;border-radius:100px}.choice{cursor:pointer;border:1px solid #7a8ba3;border-radius:10px;place-items:center;min-height:44px;padding:8px;display:grid}label:has(input:checked) .choice{color:#214692;background:#e7eefc;border-color:#2855b8;font-weight:600}label:has(input:focus-visible) .choice{outline-offset:2px;outline:2px solid #2855b8}dialog{width:min(100% - 32px,480px);max-height:calc(100% - 32px);color:var(--color-ink);background:#fff;border:1px solid #d6e0ee;border-radius:20px;margin:auto;padding:20px;inset:0;box-shadow:0 12px 32px #18294024}dialog::backdrop{background:#18294066}#toast:not(:empty){z-index:10;bottom:max(16px, env(safe-area-inset-bottom));color:#fff;background:#182940;border-radius:12px;width:max-content;max-width:calc(100vw - 32px);padding:10px 16px;position:fixed;left:50%;transform:translate(-50%)}@media (max-width:355px){.scenario{gap:7px;padding-inline:8px}.scenario .icon-box{flex-basis:34px;width:34px;height:34px}.hero-art .tile{right:19px}}@media (prefers-reduced-motion:reduce){.action{transition:none}}}@layer utilities{.sr-only{clip-path:inset(50%);white-space:nowrap;border-width:0;width:1px;height:1px;margin:-1px;padding:0;position:absolute;overflow:hidden}.relative{position:relative}.mt-1{margin-top:var(--spacing)}.mt-2{margin-top:calc(var(--spacing) * 2)}.mt-3{margin-top:calc(var(--spacing) * 3)}.mt-4{margin-top:calc(var(--spacing) * 4)}.mt-5{margin-top:calc(var(--spacing) * 5)}.mt-6{margin-top:calc(var(--spacing) * 6)}.mb-1{margin-bottom:var(--spacing)}.mb-2{margin-bottom:calc(var(--spacing) * 2)}.mb-4{margin-bottom:calc(var(--spacing) * 4)}.block{display:block}.flex{display:flex}.grid{display:grid}.hidden{display:none}.min-h-11{min-height:calc(var(--spacing) * 11)}.min-h-18{min-height:calc(var(--spacing) * 18)}.min-h-28{min-height:calc(var(--spacing) * 28)}.min-h-screen{min-height:100vh}.w-full{width:100%}.max-w-\[66\%\]{max-width:66%}.min-w-0{min-width:0}.shrink-0{flex-shrink:0}.resize-y{resize:vertical}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.flex-wrap{flex-wrap:wrap}.content-center{align-content:center}.items-baseline{align-items:baseline}.items-center{align-items:center}.\!justify-start{justify-content:flex-start!important}.justify-between{justify-content:space-between}.justify-end{justify-content:flex-end}.gap-2{gap:calc(var(--spacing) * 2)}.gap-3{gap:calc(var(--spacing) * 3)}:where(.space-y-2>:not(:last-child)){--tw-space-y-reverse:0;margin-block-start:calc(calc(var(--spacing) * 2) * var(--tw-space-y-reverse));margin-block-end:calc(calc(var(--spacing) * 2) * calc(1 - var(--tw-space-y-reverse)))}:where(.space-y-3>:not(:last-child)){--tw-space-y-reverse:0;margin-block-start:calc(calc(var(--spacing) * 3) * var(--tw-space-y-reverse));margin-block-end:calc(calc(var(--spacing) * 3) * calc(1 - var(--tw-space-y-reverse)))}:where(.space-y-4>:not(:last-child)){--tw-space-y-reverse:0;margin-block-start:calc(calc(var(--spacing) * 4) * var(--tw-space-y-reverse));margin-block-end:calc(calc(var(--spacing) * 4) * calc(1 - var(--tw-space-y-reverse)))}.gap-x-3{column-gap:calc(var(--spacing) * 3)}.gap-y-1{row-gap:var(--spacing)}.border-t{border-top-style:var(--tw-border-style);border-top-width:1px}.border-line{border-color:var(--color-line)}.bg-\[\#e7eefc\]{background-color:#e7eefc}.bg-white{background-color:var(--color-white)}.\!px-0{padding-inline:0!important}.\!px-2{padding-inline:calc(var(--spacing) * 2)!important}.\!py-1{padding-block:var(--spacing)!important}.py-3{padding-block:calc(var(--spacing) * 3)}.py-4{padding-block:calc(var(--spacing) * 4)}.pt-5{padding-top:calc(var(--spacing) * 5)}.pb-4{padding-bottom:calc(var(--spacing) * 4)}.\!text-left{text-align:left!important}.text-center{text-align:center}.font-sans{font-family:var(--font-sans)}.\!text-sm{font-size:var(--text-sm)!important;line-height:var(--tw-leading,var(--text-sm--line-height))!important}.text-2xl{font-size:var(--text-2xl);line-height:var(--tw-leading,var(--text-2xl--line-height))}.text-4xl{font-size:var(--text-4xl);line-height:var(--tw-leading,var(--text-4xl--line-height))}.text-lg{font-size:var(--text-lg);line-height:var(--tw-leading,var(--text-lg--line-height))}.text-sm{font-size:var(--text-sm);line-height:var(--tw-leading,var(--text-sm--line-height))}.text-xl{font-size:var(--text-xl);line-height:var(--tw-leading,var(--text-xl--line-height))}.text-xs{font-size:var(--text-xs);line-height:var(--tw-leading,var(--text-xs--line-height))}.leading-8{--tw-leading:calc(var(--spacing) * 8);line-height:calc(var(--spacing) * 8)}.leading-10{--tw-leading:calc(var(--spacing) * 10);line-height:calc(var(--spacing) * 10)}.font-bold{--tw-font-weight:var(--font-weight-bold);font-weight:var(--font-weight-bold)}.font-medium{--tw-font-weight:var(--font-weight-medium);font-weight:var(--font-weight-medium)}.font-semibold{--tw-font-weight:var(--font-weight-semibold);font-weight:var(--font-weight-semibold)}.text-\[\#922f36\]{color:#922f36}.text-brand{color:var(--color-brand)}.text-muted{color:var(--color-muted)}.tabular-nums{--tw-numeric-spacing:tabular-nums;font-variant-numeric:var(--tw-ordinal, ) var(--tw-slashed-zero, ) var(--tw-numeric-figure, ) var(--tw-numeric-spacing, ) var(--tw-numeric-fraction, )}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.focus\:not-sr-only:focus{clip-path:none;white-space:normal;width:auto;height:auto;margin:0;padding:0;position:static;overflow:visible}.focus\:fixed:focus{position:fixed}.focus\:top-2:focus{top:calc(var(--spacing) * 2)}.focus\:left-2:focus{left:calc(var(--spacing) * 2)}.focus\:z-50:focus{z-index:50}.focus\:bg-white:focus{background-color:var(--color-white)}.focus\:p-3:focus{padding:calc(var(--spacing) * 3)}@media (min-width:370px){.min-\[370px\]\:block{display:block}}}@property --tw-space-y-reverse{syntax:"*";inherits:false;initial-value:0}@property --tw-border-style{syntax:"*";inherits:false;initial-value:solid}@property --tw-leading{syntax:"*";inherits:false}@property --tw-font-weight{syntax:"*";inherits:false}@property --tw-ordinal{syntax:"*";inherits:false}@property --tw-slashed-zero{syntax:"*";inherits:false}@property --tw-numeric-figure{syntax:"*";inherits:false}@property --tw-numeric-spacing{syntax:"*";inherits:false}@property --tw-numeric-fraction{syntax:"*";inherits:false}</style>
+</head>
+<body class="min-h-screen font-sans antialiased">
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:bg-white focus:p-3">跳到主要内容</a>
+  <header class="site-header">
+    <div class="wrap flex min-h-18 items-center justify-between gap-2">
+      <a href="#home" class="flex min-h-11 min-w-0 items-center gap-2 font-bold">
+        <span class="icon-box" data-icon="heart-pulse"></span><span>AI 健康助手</span>
+      </a>
+      <a href="#records" class="action text-action shrink-0 !px-2 !text-sm"><span data-icon="notebook-pen"></span>健康档案</a>
+    </div>
+  </header>
+  <main id="main" class="wrap pt-5 pb-4" tabindex="-1"></main>
+  <footer class="wrap flex items-center justify-between gap-2 border-t border-line py-3 text-xs text-muted">
+    <span>原型 · 示例数据</span>
+    <button type="button" class="action text-action !px-2 !text-sm" data-action="reset">重置演示</button>
+  </footer>
+  <dialog id="dialog" aria-labelledby="dialog-title"><div id="dialog-content"></div></dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <noscript><p class="wrap py-4">请启用 JavaScript 以使用交互原型。</p></noscript>
+  <script>"use strict";
+
+const icons = {"activity": "<svg aria-hidden=\"true\" focusable=\"false\"\n  class=\"lucide lucide-activity\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"20\"\n  height=\"20\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2\" />\n</svg>", "apple": "<svg aria-hidden=\"true\" focusable=\"false\"\n  class=\"lucide lucide-apple\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"20\"\n  height=\"20\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M12 6.528V3a1 1 0 0 1 1-1\" />\n  <path d=\"M18.237 21A15 15 0 0 0 22 11a6 6 0 0 0-10-4.472A6 6 0 0 0 2 11a15.1 15.1 0 0 0 3.763 10 3 3 0 0 0 3.648.648 5.5 5.5 0 0 1 5.178 0A3 3 0 0 0 18.237 21\" />\n</svg>", "calendar-days": "<svg aria-hidden=\"true\" focusable=\"false\"\n  class=\"lucide lucide-calendar-days\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"20\"\n  height=\"20\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M8 2v3\" />\n  <path d=\"M16 2v3\" />\n  <rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\" />\n  <path d=\"M3 9h18\" />\n  <path d=\"M8 13h.01\" />\n  <path d=\"M12 13h.01\" />\n  <path d=\"M16 13h.01\" />\n  <path d=\"M8 17h.01\" />\n  <path d=\"M12 17h.01\" />\n  <path d=\"M16 17h.01\" />\n</svg>", "cloud-sun": "<svg aria-hidden=\"true\" focusable=\"false\"\n  class=\"lucide lucide-cloud-sun\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"20\"\n  height=\"20\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M12 2v2\" />\n  <path d=\"m4.93 4.93 1.41 1.41\" />\n  <path d=\"M20 12h2\" />\n  <path d=\"m19.07 4.93-1.41 1.41\" />\n  <path d=\"M15.947 12.65a4 4 0 0 0-5.925-4.128\" />\n  <path d=\"M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6\" />\n</svg>", "heart-pulse": "<svg aria-hidden=\"true\" focusable=\"false\"\n  class=\"lucide lucide-heart-pulse\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"20\"\n  height=\"20\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5\" />\n  <path d=\"M3.22 13H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27\" />\n</svg>", "message-circle": "<svg aria-hidden=\"true\" focusable=\"false\"\n  class=\"lucide lucide-message-circle\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"20\"\n  height=\"20\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719\" />\n</svg>", "messages-square": "<svg aria-hidden=\"true\" focusable=\"false\"\n  class=\"lucide lucide-messages-square\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"20\"\n  height=\"20\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z\" />\n  <path d=\"M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1\" />\n</svg>", "notebook-pen": "<svg aria-hidden=\"true\" focusable=\"false\"\n  class=\"lucide lucide-notebook-pen\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"20\"\n  height=\"20\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4\" />\n  <path d=\"M2 6h4\" />\n  <path d=\"M2 10h4\" />\n  <path d=\"M2 14h4\" />\n  <path d=\"M2 18h4\" />\n  <path d=\"M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z\" />\n</svg>", "sparkles": "<svg aria-hidden=\"true\" focusable=\"false\"\n  class=\"lucide lucide-sparkles\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"20\"\n  height=\"20\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z\" />\n  <path d=\"M20 2v4\" />\n  <path d=\"M22 4h-4\" />\n  <circle cx=\"4\" cy=\"20\" r=\"2\" />\n</svg>"};
+const main = document.getElementById('main');
+const dialog = document.getElementById('dialog');
+const dialogContent = document.getElementById('dialog-content');
+const toast = document.getElementById('toast');
+const storageKey = 'health-assistant-h5-v1';
+const plans = {
+  original: { name: '居家运动', activity: 18, prep: 2, mat: false },
+  backup: { name: '居家垫上跟练', activity: 8, prep: 2, mat: true },
+  short: { name: '居家短练', activity: 6, prep: 1, mat: false }
+};
+const scenes = [
+  { route: 'consult', name: '健康咨询', hint: '了解健康记录', icon: 'messages-square' },
+  { route: 'nutrition', name: '营养分析', hint: '估算饮食份量', icon: 'apple' },
+  { route: 'plan', name: '运动规划', hint: '查看或调整计划', icon: 'activity' },
+  { route: 'environment', name: '环境管理', hint: '查看天气与空气', icon: 'cloud-sun' }
+];
+
+function initialState() {
+  return {
+    confirmedPlan: { key: 'original', mode: 'planned' },
+    timerState: null,
+    executionFeedback: null,
+    savedMeal: null
+  };
+}
+function restore() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(storageKey));
+    if (saved && plans[saved.confirmedPlan?.key]) return { ...initialState(), ...saved };
+  } catch (error) {
+    // The demo remains usable if the browser blocks storage.
+  }
+  return initialState();
+}
+let state = restore();
+let draftPlan = null;
+let conditions = { minutes: '15', location: 'home', mat: 'yes' };
+let feedbackChoice = '';
+let recordAccess = null;
+let deviceConnected = false;
+let demoRecords = [];
+let formErrors = {};
+let chatText = '';
+let consultMode = 'idle';
+let grams = '';
+let estimate = null;
+let environment = { city: '杭州', when: '今晚', status: 'stale' };
+let environmentRequest = 0;
+let environmentFailureShown = false;
+let toastTimeout;
+let modalFocus = null;
+let modalConfirm = null;
+let historyFromAsk = '';
+
+function persist() {
+  try { localStorage.setItem(storageKey, JSON.stringify(state)); } catch (error) { /* memory fallback */ }
+}
+function escapeHtml(value) {
+  const entities = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+  return String(value ?? '').replace(/[&<>"']/g, char => entities[char]);
+}
+function icon(name) {
+  return icons[name] || '';
+}
+document.querySelectorAll('[data-icon]').forEach(el => { el.innerHTML = icon(el.dataset.icon); });
+function action(label, id, variant = 'primary', extra = '') {
+  return `<button type="button" class="action ${variant} ${extra}" data-action="${id}">${label}</button>`;
+}
+function link(label, route, variant = 'secondary', extra = '') {
+  return `<a class="action ${variant} ${extra}" href="#${route}">${label}</a>`;
+}
+function notice(title, detail, theme = '') {
+  return `<div class="notice ${theme}"><strong class="block text-sm">${title}</strong><p class="mt-1 text-sm">${detail}</p></div>`;
+}
+function page(title, parent = 'home', desc = '') {
+  const fromAsk = historyFromAsk === route();
+  return `<div class="mb-4">
+    ${link(parent === 'home' && !fromAsk ? '返回首页' : '返回上一级', fromAsk ? 'ask' : parent, 'text-action', '!px-0 !text-sm mb-1')}
+    <h1 class="text-2xl leading-8 font-bold" tabindex="-1">${title}</h1>
+    ${desc ? `<p class="mt-1 text-sm text-muted">${desc}</p>` : ''}
+  </div>`;
+}
+function card(content, classes = '') {
+  return `<section class="card ${classes}">${content}</section>`;
+}
+function inputError(id) {
+  const message = formErrors[id];
+  return message ? `<p class="mt-1 text-sm text-[#922f36]" id="${id}-error" role="alert">${message}</p>` : '';
+}
+function invalid(id) {
+  return formErrors[id] ? `aria-invalid="true" aria-describedby="${id}-error"` : '';
+}
+function route() {
+  return location.hash.slice(1) || 'home';
+}
+function go(name) {
+  if (route() === name) return render(true);
+  location.hash = name;
+}
+function message(text) {
+  toast.textContent = text;
+  clearTimeout(toastTimeout);
+  toastTimeout = setTimeout(() => { toast.textContent = ''; }, 3000);
+}
+function confirm(title, description, label, onConfirm) {
+  modalFocus = document.activeElement;
+  modalConfirm = onConfirm;
+  dialogContent.innerHTML = `<h2 id="dialog-title" class="text-xl font-bold">${title}</h2><p class="mt-2 text-muted">${description}</p>
+    <div class="mt-5 flex flex-wrap justify-end gap-2">${action('取消','cancel-dialog','secondary')} ${action(label,'confirm-dialog')}</div>`;
+  dialog.showModal();
+  dialog.querySelector('[data-action="cancel-dialog"]').focus();
+}
+dialog.addEventListener('close', () => { if (modalFocus?.isConnected) modalFocus.focus(); });
+function total(plan) {
+  return plan.activity + plan.prep;
+}
+function current() {
+  return plans[state.confirmedPlan.key];
+}
+function timerPending() {
+  return ['running','paused','ended'].includes(state.timerState?.phase);
+}
+function setPlan(key, mode) {
+  state.confirmedPlan = { key, mode };
+  state.executionFeedback = null;
+  if (!timerPending()) state.timerState = null;
+  draftPlan = null;
+  persist();
+}
+
+function home() {
+  const plan = current();
+  const mode = state.confirmedPlan.mode;
+  const timer = state.timerState;
+  const feedback = state.executionFeedback;
+  let title = plan.name;
+  let metric = `<div class="mt-2 flex items-baseline gap-2 tabular-nums"><strong class="text-4xl leading-10">${total(plan)}</strong><span class="text-sm font-medium">分钟</span></div>`;
+  let detail = '文字指引 · 跟练计时';
+  let next = link('查看运动计划','plan','primary','w-full');
+  if (mode === 'rest') {
+    title = '今天休息'; metric = ''; detail = '已保存今天的休息安排。';
+  } else if (mode === 'rescheduled') {
+    title = '已改至明天'; metric = ''; detail = `${plan.name} · ${total(plan)} 分钟`;
+  } else if (mode === 'adjusted') {
+    detail = '已确认调整 · 文字指引与计时';
+    next = action(state.confirmedPlan.key === 'backup' ? '开始原备选' : '开始计时','start-current','primary','w-full');
+  }
+  if (timerPending()) {
+    detail = timer.phase === 'ended' ? '计时已结束 · 结果未知' : timer.phase === 'paused' ? '计时已暂停' : '计时进行中';
+    next = link(timer.phase === 'ended' ? '填写运动结果' : '返回计时','timer','primary','w-full');
+  } else if (feedback) {
+    detail = feedback === '未知' ? '本次结果未知 · 尚未提交反馈' : `本次结果已保存 · ${feedback}`;
+    next = feedback === '未知' ? link('填写运动结果','feedback','primary','w-full') : link('查看运动结果','feedback','primary','w-full');
+  }
+  return `<section class="hero" aria-label="今日安排">
+      <div class="hero-art" aria-hidden="true"><div class="orbit"></div><div class="orbit"></div><div class="tile">${icon('activity')}</div></div>
+      <div class="relative max-w-[66%]"><p class="flex items-center gap-2 text-sm font-semibold text-brand">${icon('calendar-days')}今日安排</p>
+      <h1 class="mt-2 text-2xl leading-8 font-bold" tabindex="-1">${title}</h1>${metric}
+      <p class="mt-2 text-sm text-muted">${detail}</p></div>
+      <div class="mt-5">${next}</div>
+    </section>
+    <section class="mt-6" aria-labelledby="scenes-title"><h2 id="scenes-title" class="mb-2 text-lg font-bold">健康服务</h2>
+      <div class="grid grid-cols-2 gap-2">${scenes.map(scene => `<a href="#${scene.route}" class="scenario">
+        <span class="icon-box">${icon(scene.icon)}</span><span class="min-w-0"><strong class="block font-semibold">${scene.name}</strong>
+        <span class="mt-1 hidden text-xs text-muted min-[370px]:block">${scene.hint}</span></span></a>`).join('')}</div>
+    </section>
+    <a href="#ask" class="entry mt-4"><span class="icon-box">${icon('sparkles')}</span><span><strong>问问健康助手</strong>
+      <span class="block text-sm text-muted">输入问题或选择一个示例</span></span></a>`;
+}
+
+function planView() {
+  const { key, mode } = state.confirmedPlan;
+  const pending = timerPending();
+  const selected = key !== 'original' && mode === 'adjusted';
+  const next = pending ? link('查看本次计时','timer','primary','w-full') :
+    mode === 'planned' ? action('开始原计划','start-current','primary','w-full') :
+    selected ? action('开始计时','start-current','primary','w-full') :
+    link('重新核对今日安排','change','primary','w-full');
+  return page('运动计划','home','查看原计划与备选，再决定怎么安排今天。')+
+    `<div class="space-y-3">${card(`<p class="text-sm font-semibold text-brand">原计划</p>
+    <h2 class="mt-1 text-xl font-bold">居家运动 <span class="tabular-nums">20 分钟</span></h2>
+    <p class="mt-1 text-sm text-muted">活动 18 分钟 · 准备 2 分钟 · 在家 · 无需器材</p>`)}
+    ${card(`<span class="tag bg-[#e7eefc] text-brand">已确认备选</span>
+      <h2 class="mt-2 text-lg font-bold">居家垫上跟练 · 10 分钟</h2><p class="mt-1 text-sm text-muted">活动 8 分钟 · 准备 2 分钟 · 在家 · 需要瑜伽垫</p>`)}
+    ${selected ? notice('已确认调整', `当前安排为${current().name}，共 ${total(current())} 分钟。`) : ''}
+    ${mode === 'rest' || mode === 'rescheduled' ? notice(mode === 'rest' ? '今天休息' : '已改至明天','可重新核对条件，调整今天的安排。') : ''}
+    ${next}${link('报告变动','change','secondary','w-full')}</div>`;
+}
+function changeView() {
+  return page('报告变动','plan','核对剩余时间、地点和器材，找出还能执行的方案。')+
+    card(`<form id="change-form" class="space-y-4" novalidate>
+      <div><label for="minutes" class="mb-1 block font-semibold">还剩多少分钟？</label>
+      <input id="minutes" name="minutes" class="field" type="number" inputmode="decimal" min="0" step="any" value="${escapeHtml(conditions.minutes)}" ${invalid('minutes')}>
+      ${inputError('minutes')}</div>
+      <div><label for="place" class="mb-1 block font-semibold">现在在哪里？</label><select class="field" id="place" name="location">
+        <option value="home" ${conditions.location === 'home' ? 'selected' : ''}>在家</option><option value="other" ${conditions.location === 'other' ? 'selected' : ''}>不在家</option></select></div>
+      <div><label for="mat" class="mb-1 block font-semibold">有瑜伽垫吗？</label><select class="field" id="mat" name="mat">
+        <option value="yes" ${conditions.mat === 'yes' ? 'selected' : ''}>有瑜伽垫</option><option value="no" ${conditions.mat === 'no' ? 'selected' : ''}>没有瑜伽垫</option></select></div>
+      <button class="action primary w-full">核对备选</button>
+    </form>`);
+}
+function resultView() {
+  if (!draftPlan) return page('核对结果','change')+notice('暂无核对结果','请先补充时间、地点和器材。')+link('填写变动条件','change','primary','mt-3 w-full');
+  const { key, reasons } = draftPlan;
+  const plan = plans[key];
+  return page('核对结果','change',`当前可用 ${escapeHtml(conditions.minutes)} 分钟 · ${conditions.location === 'home' ? '在家' : '不在家'} · ${conditions.mat === 'yes' ? '有瑜伽垫' : '无瑜伽垫'}`)+
+    `<div class="space-y-3">
+      ${reasons.length ? notice('原备选已失效',reasons.join('。')+'。','warning') : ''}
+      ${plan ? `<section class="hero"><span class="tag bg-white text-brand">${key === 'backup' ? '已确认备选 · 仍适用' : '临时新候选 · 可执行'}</span>
+      <h2 class="mt-2 text-xl font-bold">${plan.name}</h2><p class="mt-1 tabular-nums"><strong class="text-4xl leading-10">${total(plan)}</strong> 分钟总耗时</p>
+      <p class="mt-2 text-sm text-muted">活动 ${plan.activity} 分钟 · 准备 ${plan.prep} 分钟 · ${plan.mat ? '需要瑜伽垫' : '无需器材'}</p>
+      ${action(draftPlan.confirmed ? '开始计时' : '确认调整',draftPlan.confirmed ? 'start-current' : 'confirm-plan','primary','mt-4 w-full')}</section>` :
+      notice('暂无可行候选','可以修改条件，把安排改至明天，或选择今天休息。','warning')}
+      ${link('修改条件','change',plan ? 'secondary' : 'primary','w-full')}
+      <div class="grid grid-cols-2 gap-2">${action('改至明天','reschedule','secondary')}${action('今天休息','rest','text-action')}</div>
+    </div>`;
+}
+function assess() {
+  const minutes = Number(conditions.minutes);
+  const reasons = [];
+  if (minutes < total(plans.backup)) reasons.push('剩余时间不足 10 分钟');
+  if (conditions.location !== 'home') reasons.push('当前地点与居家方案不匹配');
+  if (conditions.mat !== 'yes') reasons.push('没有瑜伽垫');
+  const canShort = conditions.location === 'home' && minutes >= total(plans.short);
+  draftPlan = { key: reasons.length ? (canShort ? 'short' : null) : 'backup', reasons, confirmed: false };
+  go('result');
+}
+function beginTimer() {
+  if (timerPending()) return go('timer');
+  const key = state.confirmedPlan.key;
+  const duration = total(plans[key]) * 60;
+  state.executionFeedback = null;
+  state.timerState = { key, phase:'running', duration, remaining:duration, deadline:Date.now()+duration*1000 };
+  feedbackChoice = '';
+  persist();
+  go('timer');
+}
+function remaining(timer) {
+  return timer.phase === 'running' ? Math.max(0, Math.ceil((timer.deadline - Date.now())/1000)) : timer.remaining;
+}
+function steps(timer) {
+  const plan = plans[timer.key];
+  const first = Math.ceil(plan.activity / 2);
+  return [
+    { title:'准备', time:plan.prep*60, copy:plan.mat ? '准备瑜伽垫，整理周围空间。' : '整理空间，准备开始。' },
+    { title:'文字跟练', time:first*60, copy:'阅读示例步骤，并按自己的节奏体验计时。' },
+    { title:'收尾', time:(plan.activity-first)*60, copy:'本步骤结束后，选择并保存本次实际结果。' }
+  ];
+}
+function timeText(seconds) {
+  return `${String(Math.floor(seconds/60)).padStart(2,'0')}:${String(seconds%60).padStart(2,'0')}`;
+}
+function timerView() {
+  const timer = state.timerState;
+  if (!timer) return page('运动计时','plan')+notice('还没有开始计时','请先从运动计划开始。')+link('查看运动计划','plan','primary','mt-3 w-full');
+  if (timer.phase === 'ended' || timer.phase === 'recorded') return feedbackView();
+  const list = steps(timer);
+  const paused = timer.phase === 'paused';
+  return page('运动计时','plan',plans[timer.key].name)+
+    `<div class="space-y-3"><section class="hero text-center"><p class="text-sm font-semibold text-brand">${paused ? '已暂停' : '进行中'}</p>
+    <h2 id="step-title" class="mt-2 text-xl font-bold"></h2><p id="clock" role="timer" aria-live="off" class="mt-1 text-4xl leading-10 font-bold tabular-nums"></p>
+    <p class="mt-1 text-sm text-muted">当前步骤剩余时间</p><progress id="timer-progress" class="timer-track mt-3" aria-label="本次计时进度" max="${timer.duration}"></progress>
+    <p id="step-copy" class="mt-2 text-sm text-muted"></p>
+    ${action(paused ? '继续' : '暂停',paused ? 'resume' : 'pause','primary','mt-4 w-full')}</section>
+    ${card(`<details><summary class="min-h-11 content-center font-semibold">查看完整步骤</summary>
+      <ol class="space-y-2 text-sm text-muted">${list.map(step=>`<li>${step.title} · ${step.time/60} 分钟。 ${step.copy}</li>`).join('')}</ol></details>`,'!py-1')}
+    ${action('结束本次活动','end-timer','secondary','w-full')}</div>`;
+}
+function endTimer() {
+  const timer = state.timerState;
+  if (!timer || !['running','paused'].includes(timer.phase)) return;
+  state.timerState = { ...timer, phase:'ended', remaining:remaining(timer), deadline:null };
+  state.executionFeedback = '未知';
+  persist();
+}
+function updateClock() {
+  const timer = state.timerState;
+  if (!timer || !['running','paused'].includes(timer.phase)) return;
+  const left = remaining(timer);
+  if (left === 0) {
+    endTimer();
+    if (route() === 'timer') { render(true); message('计时结束，请确认实际结果'); }
+    else if (route() === 'home') render();
+    return;
+  }
+  const clock = document.getElementById('clock');
+  if (!clock) return;
+  const elapsed = timer.duration-left;
+  let boundary = 0;
+  const list = steps(timer);
+  const index = list.findIndex(step => { boundary += step.time; return elapsed < boundary; });
+  if (index < 0) return;
+  const step = list[index];
+  document.getElementById('step-title').textContent = `步骤 ${index+1} / ${list.length} · ${step.title}`;
+  document.getElementById('step-copy').textContent = step.copy;
+  clock.textContent = timeText(boundary-elapsed);
+  document.getElementById('timer-progress').value = elapsed;
+}
+function feedbackView() {
+  const timer = state.timerState;
+  if (!timer || !['ended','recorded'].includes(timer.phase)) {
+    return page('运动结果','plan')+notice('暂无结果','结束本次计时后，可填写实际结果。')+link('返回运动计划','plan','primary','mt-3 w-full');
+  }
+  const saved = state.executionFeedback;
+  return page('记录本次结果','plan',`${plans[timer.key].name} · 计时已结束`)+
+    `<div class="space-y-3">${saved && saved !== '未知' ? notice('已保存',`本次实际结果：${saved}`,'success') : notice('结果未知','请选择实际结果后保存。')}`+
+    card(`<form id="feedback-form">
+      <fieldset><legend class="mb-2 font-bold">这次进行得怎么样？</legend>
+        <div class="grid grid-cols-3 gap-2">${['做了','改了','没做'].map(value=>`<label><input type="radio" class="sr-only" name="feedback" value="${value}" ${value === (feedbackChoice || saved) ? 'checked' : ''}><span class="choice">${value}</span></label>`).join('')}</div>
+      </fieldset>
+      <button class="action primary mt-4 w-full" ${feedbackChoice || (saved && saved !== '未知') ? '' : 'disabled'}>保存结果</button>
+    </form>`)+
+    `${saved && saved !== '未知' ? link('返回首页','home','secondary','w-full') : action('稍后填写','later','secondary','w-full')}</div>`;
+}
+
+const sleepQuestion = '怎么看昨晚的睡眠记录？';
+const sleepSamples = [
+  { id:'device', label:'设备示例', minutes:430, date:'昨晚', updated:'今天 07:30' },
+  { id:'manual', label:'手动录入示例', minutes:400, date:'昨晚', updated:'今天 08:00' }
+];
+function sleepDuration(minutes) {
+  return `${Math.floor(minutes/60)} 小时 ${minutes%60} 分钟`;
+}
+function consultView() {
+  let answer = '';
+  if (consultMode === 'risk') {
+    answer = `<div class="notice danger"><h2 class="font-bold">请优先寻求专业帮助</h2>
+      <p class="mt-1 text-sm">这是高风险分流的界面演示。专业审核完成后再配置正式通道。</p>
+      ${action('查看求助指引示意','help-demo','secondary','mt-3 w-full')}</div>`;
+  } else if (consultMode === 'sleep' && recordAccess?.sample) {
+    const item = sleepSamples.find(sample => sample.id === recordAccess.sample);
+    answer = card(`<h2 class="text-lg font-bold">昨晚睡眠记录</h2>
+      <p class="mt-2 text-2xl font-bold tabular-nums">${sleepDuration(item.minutes)}</p>
+      <p class="mt-2 text-sm text-muted">来源：${item.label} · ${item.updated}</p>
+      <p class="mt-2">这里展示所选来源记录的睡眠时长。可以在同一来源下查看多日记录，并留意记录日期与更新时间。</p>
+      <details class="mt-2"><summary class="min-h-11 content-center font-semibold text-brand">查看依据与口径</summary>
+      <p class="text-sm text-muted">本地睡眠演示数据。时长按样例中记录的总分钟数换算，来源差异可在档案中并列查看。</p></details>`);
+  } else if (consultMode === 'sleep') {
+    answer = card('<h2 class="text-lg font-bold">先看时长、日期与来源</h2><p class="mt-2">可以先确认记录对应哪一晚，再对照同一来源的多日记录。不同来源采用的记录口径可能不同。</p><p class="mt-2 text-sm text-muted">通用说明 · 当前任务未读取档案</p>');
+  }
+  return page('健康咨询','home','通过示例了解健康记录的读法。')+
+    `<div class="space-y-3">${consultMode === 'sleep' ? `<p class="notice flex items-center gap-2">${icon('message-circle')}${sleepQuestion}</p>` : ''}
+      ${answer}
+      ${consultMode !== 'risk' ? action(sleepQuestion,'sleep-request',consultMode === 'idle' ? 'primary' : 'secondary','w-full') : ''}
+      ${consultMode === 'risk' ? link('返回通用提问','ask','secondary','w-full') : `<details class="card !py-1"><summary class="min-h-11 content-center text-sm text-muted">查看高风险提示示意</summary>${action('打开提示示意','risk-demo','secondary','mb-2 w-full')}</details>`}
+    </div>`;
+}
+function openAccess() {
+  if (dialog.open) return;
+  modalFocus = document.activeElement;
+  modalConfirm = null;
+  dialogContent.innerHTML = `<form id="auth-form">
+    <h2 id="dialog-title" class="text-xl font-bold">允许读取本次睡眠记录？</h2>
+    <p class="mt-2 text-muted">用于回答本次睡眠问题。范围仅为昨晚所选来源的睡眠时长，含来源和记录时间。跳过后仍可查看通用说明。</p>
+    <label class="mt-4 mb-1 block font-semibold" for="sample">本次使用的来源</label>
+    <select class="field" id="sample" name="sample"><option value="device">设备示例</option><option value="manual">手动录入示例</option></select>
+    <div class="mt-4 grid gap-2"><button class="action primary">允许本次读取</button>${action('跳过，继续提问','skip-access','secondary')}</div></form>`;
+  dialog.showModal();
+  dialog.querySelector('#sample').focus();
+}
+function answerSleep(sample = '') {
+  recordAccess = sample ? { sample } : null;
+  consultMode = 'sleep';
+  dialog.close();
+  if (route() === 'consult') render();
+  else go('consult');
+}
+function recordsView() {
+  const records = [...sleepSamples, ...demoRecords];
+  return page('健康档案','home','查看示例来源、记录时间和本次授权。')+
+    `<div class="space-y-3">${records.map(item=>card(`<div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1"><h2 class="font-bold">睡眠时长</h2><span class="text-sm text-muted">${item.label}</span></div>
+    <p class="mt-1 text-xl font-bold tabular-nums">${sleepDuration(item.minutes)}</p><p class="mt-1 text-sm text-muted">${item.date} · 更新于 ${item.updated}</p>`)).join('')}
+    ${link('新增手动记录','record-new','primary','w-full')}
+    ${card(`<h2 class="font-bold">设备连接</h2><p class="mt-1 text-sm text-muted">${deviceConnected ? '设备已连接（演示）' : '设备未连接（演示）'} · 助手读取前仍需按次授权。</p>
+      ${action(deviceConnected ? '断开模拟设备' : '连接模拟设备','toggle-device','secondary','mt-3 w-full')}`)}
+    ${card(`<h2 class="font-bold">本次读取权限</h2><p class="mt-1 text-sm text-muted">${recordAccess ? '已授权读取本次睡眠记录。' : '当前没有读取授权。'}</p>
+      ${recordAccess ? action('撤回本次读取','revoke','secondary','mt-3 w-full') : ''}`)}
+    </div>`;
+}
+function recordNew() {
+  return page('新增手动记录','records','请填写示例数据。手动记录仅保存在本次页面会话。')+
+    card(`<form id="record-form" novalidate class="space-y-4"><div>
+      <label class="mb-1 block font-semibold" for="record-minutes">睡眠时长（分钟）</label>
+      <input class="field" id="record-minutes" name="minutes" type="number" inputmode="numeric" min="1" max="1440" placeholder="例如 400" ${invalid('record-minutes')}>
+      ${inputError('record-minutes')}</div><button class="action primary w-full">保存示例记录</button></form>`);
+}
+function nutritionView() {
+  return page('营养分析','home','以米饭为例，输入份量后查看样例估算。')+
+    `<div class="space-y-3">${card(`<form id="nutrition-form" class="space-y-3" novalidate>
+      <div><p class="text-sm text-muted">食物</p><h2 class="font-bold">熟米饭</h2></div>
+      <div><label for="grams" class="mb-1 block font-semibold">米饭份量（克）</label>
+      <input class="field" type="number" id="grams" name="grams" inputmode="decimal" min="0" step="any" placeholder="例如 150" value="${escapeHtml(grams)}" ${invalid('grams')}>${inputError('grams')}</div>
+      <button class="action primary w-full">${estimate ? '重新估算' : '估算热量'}</button>
+    </form>`)}
+    <div id="nutrition-output" class="space-y-3">${estimate ? estimateView() : notice('还需要米饭份量','输入克数后可查看估算结果。')}</div>
+    ${state.savedMeal ? card(`<h2 class="font-bold">已保存饮食记录</h2><p class="mt-1 text-sm text-muted">熟米饭 · ${state.savedMeal.grams} 克 · 约 ${state.savedMeal.kcal} 千卡</p>`) : ''}
+    </div>`;
+}
+function estimateView() {
+  return card(`<h2 class="font-bold">熟米饭 · ${estimate.grams} 克</h2>
+    <p class="mt-1 text-2xl font-bold tabular-nums">约 ${estimate.kcal} 千卡</p>
+    <details class="mt-2"><summary class="min-h-11 content-center text-sm font-semibold text-brand">查看估算来源</summary>
+    <p class="text-sm text-muted">本地营养示例表，计算系数为 116 千卡／100 克。品种、含水量和做法会影响实际数值。</p></details>
+    ${action('保存饮食记录','save-meal','secondary','mt-2 w-full')}`);
+}
+const environmentSamples = {
+  '杭州-今晚': { weather:'多云', temp:'22°C', air:'AQI 56 · 良' },
+  '杭州-明早': { weather:'小雨', temp:'19°C', air:'AQI 43 · 优' },
+  '北京-今晚': { weather:'晴', temp:'16°C', air:'AQI 48 · 优' },
+  '北京-明早': { weather:'晴', temp:'14°C', air:'' }
+};
+function environmentView() {
+  const { city, when, status } = environment;
+  const data = environmentSamples[`${city}-${when}`];
+  const result = {
+    stale: notice('当前数据已过期','刷新后查看所选城市和时段的固定示例。','warning'),
+    empty: notice('等待查询',`条件已切换至${city} · ${when}。请刷新示例。`),
+    loading: notice('正在查询示例',`正在加载${city} · ${when}的数据。`),
+    error: notice('这次查询失败','已保留城市与时段，可以重试。','warning'),
+    ready: card(`<h2 class="text-lg font-bold">${city} · ${when}</h2>
+      <div class="mt-2 grid grid-cols-2 gap-3"><div><p class="text-sm text-muted">天气</p><p class="font-bold">${data.weather} ${data.temp}</p></div>
+      <div><p class="text-sm text-muted">空气质量</p><p class="font-bold">${data.air || '暂缺示例'}</p></div></div>
+      ${data.air ? '' : '<p class="notice warning mt-3 text-sm">天气示例可用，空气质量暂缺。</p>'}
+      <p class="mt-3 text-sm text-muted">来源：本地天气与空气样例 · 更新时间：${environment.updated || ''}（演示加载时间）</p>`)
+  };
+  return page('环境管理','home','按城市与目标时段查看天气和空气质量示例。')+
+    `<div class="space-y-3">${card(`<form id="environment-form"><div class="grid grid-cols-2 gap-3">
+      <div><label for="city" class="mb-1 block font-semibold">城市</label><select class="field" id="city" name="city">${['杭州','北京'].map(value=>`<option ${value===city?'selected':''}>${value}</option>`).join('')}</select></div>
+      <div><label for="when" class="mb-1 block font-semibold">时段</label><select class="field" id="when" name="when">${['今晚','明早'].map(value=>`<option ${value===when?'selected':''}>${value}</option>`).join('')}</select></div>
+      </div><button class="action primary mt-3 w-full" ${status==='loading'?'disabled':''}>${status==='loading'?'正在刷新…':status==='error'?'重试查询':'刷新示例'}</button></form>`)}
+      <div role="status" aria-live="polite">${result[status]}</div></div>`;
+}
+function updateEnvironmentUi() {
+  if (route() !== 'environment') return;
+  const focused = document.activeElement;
+  const field = focused?.name;
+  const submit = focused?.matches('#environment-form button');
+  render();
+  if (field) document.querySelector(`#environment-form [name="${field}"]`)?.focus();
+  else if (submit || environment.status === 'ready' || environment.status === 'error') {
+    const target = document.querySelector('main [role="status"]');
+    target.tabIndex = -1;
+    target.focus({preventScroll:true});
+  }
+}
+function refreshEnvironment() {
+  if (environment.status === 'loading') return;
+  const request = ++environmentRequest;
+  environment.status = 'loading';
+  updateEnvironmentUi();
+  setTimeout(() => {
+    if (request !== environmentRequest) return;
+    if (environment.city === '北京' && environment.when === '今晚' && !environmentFailureShown) {
+      environmentFailureShown = true;
+      environment.status = 'error';
+    } else {
+      environment.status = 'ready';
+      environment.updated = new Intl.DateTimeFormat('zh-CN',{hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date());
+    }
+    updateEnvironmentUi();
+  }, 400);
+}
+const prompts = [
+  {text:sleepQuestion, action:'ask-sleep'},
+  {text:'一份熟米饭的热量怎么估算？', action:'ask-nutrition'},
+  {text:'今天运动时间变少了，怎么调整？', action:'ask-plan'},
+  {text:'看看杭州今晚的天气和空气质量', action:'ask-environment'}
+];
+function askView() {
+  return page('问问健康助手','home','选择示例或输入问题，进入相关场景。')+
+    `<div class="space-y-3">${card(`<form id="ask-form" novalidate>
+      <label class="mb-2 block font-bold" for="question">你的问题</label><textarea id="question" name="question" class="field min-h-28 resize-y" maxlength="400" placeholder="例如：今天运动时间变少了，怎么调整？" ${invalid('question')}>${escapeHtml(chatText)}</textarea>
+      ${inputError('question')}<button class="action primary mt-3 w-full">发送</button></form>`)}
+      <section aria-label="示例问题" class="space-y-2">${prompts.map(prompt => action(prompt.text,prompt.action,'secondary','w-full !justify-start !text-left !text-sm')).join('')}</section></div>`;
+}
+function fromAsk(name) {
+  formErrors = {};
+  historyFromAsk = name;
+  go(name);
+}
+function replyToQuestion() {
+  const value = chatText.trim();
+  if (!value) return validate('question','请先输入问题或选择一个示例。');
+  if (/高风险.*示意|求助.*演示/.test(value)) { consultMode = 'risk'; recordAccess = null; fromAsk('consult'); }
+  else if (/睡眠|昨晚.{0,4}睡/.test(value)) { historyFromAsk = 'consult'; go('consult'); openAccess(); }
+  else if (/米饭|营养|热量|份量/.test(value)) fromAsk('nutrition');
+  else if (/空气|天气|环境|北京|杭州/.test(value)) {
+    if (/北京|杭州|今晚|明早/.test(value)) setEnvironment(/北京/.test(value)?'北京':/杭州/.test(value)?'杭州':environment.city,/明早/.test(value)?'明早':/今晚/.test(value)?'今晚':environment.when);
+    fromAsk('environment');
+  } else if (/运动|锻炼|计时|训练/.test(value)) fromAsk(/变少|调整|变动|没时间/.test(value)?'change':'plan');
+  else validate('question','这个原型无法识别该问题。请选择下面的示例，或修改原问题。');
+}
+
+function setEnvironment(city, when) {
+  if (city === environment.city && when === environment.when) return;
+  environmentRequest++;
+  environment = { city, when, status:'empty' };
+  updateEnvironmentUi();
+}
+function validate(id, detail) {
+  formErrors[id] = detail;
+  const field = document.getElementById(id);
+  const value = field?.value;
+  render();
+  const replacement = document.getElementById(id);
+  if (replacement) { replacement.value = value; replacement.focus(); }
+}
+function dismissPending() {
+  if (!timerPending()) return false;
+  message('请先处理本次计时或反馈，再调整安排');
+  go('timer');
+  return true;
+}
+function changeSchedule(mode) {
+  if (dismissPending()) return;
+  const isRest = mode === 'rest';
+  confirm(isRest ? '确认今天休息？' : '确认改至明天？',
+    isRest ? '首页将显示今天休息。你仍可重新核对并安排今天的运动。' :
+      `将${current().name}（${total(current())} 分钟）改至明天，今天无需开始计时。`,
+    isRest ? '确认休息' : '确认改期', () => {
+      setPlan(state.confirmedPlan.key, mode);
+      go('home');
+      message(isRest ? '已保存休息安排' : '已改至明天');
+    });
+}
+function reset() {
+  state = initialState();
+  draftPlan = null;
+  conditions = { minutes:'15',location:'home',mat:'yes' };
+  feedbackChoice = '';
+  recordAccess = null;
+  deviceConnected = false;
+  demoRecords = [];
+  formErrors = {};
+  chatText = '';
+  consultMode = 'idle';
+  grams = '';
+  estimate = null;
+  environment = {city:'杭州',when:'今晚',status:'stale'};
+  environmentRequest++;
+  environmentFailureShown = false;
+  historyFromAsk = '';
+  persist();
+  go('home');
+  message('已恢复初始示例');
+}
+const views = {
+  home, plan:planView, change:changeView, result:resultView, timer:timerView, feedback:feedbackView,
+  consult:consultView, records:recordsView, 'record-new':recordNew, ask:askView,
+  nutrition:nutritionView, environment:environmentView
+};
+function render(newPage = false) {
+  const name = route();
+  const view = Object.hasOwn(views,name) ? views[name] : home;
+  main.innerHTML = view();
+  if (newPage) {
+    window.scrollTo(0,0);
+    if (!dialog.open) main.querySelector('h1')?.focus({preventScroll:true});
+  }
+  updateClock();
+}
+const actions = {
+  'cancel-dialog': () => dialog.close(),
+  'confirm-dialog': () => { const callback = modalConfirm; dialog.close(); callback?.(); },
+  'reset': () => confirm('重置演示？','将清除当前原型中的计划调整、计时、反馈和新增记录。','确认重置',reset),
+  'reschedule': () => changeSchedule('rescheduled'),
+  'rest': () => changeSchedule('rest'),
+  'confirm-plan': () => {
+    if (!draftPlan?.key || dismissPending()) return;
+    const proposal = draftPlan;
+    setPlan(proposal.key, 'adjusted');
+    draftPlan = { ...proposal, confirmed:true };
+    render();
+    main.querySelector('[data-action="start-current"]')?.focus({preventScroll:true});
+    message('已确认调整，可以开始计时');
+  },
+  'start-current': beginTimer,
+  'pause': () => {
+    const timer = state.timerState;
+    const left = remaining(timer);
+    if (!left) { updateClock(); return; }
+    state.timerState = { ...timer, phase:'paused',remaining:left,deadline:null };
+    persist(); render();
+    main.querySelector('[data-action="resume"]')?.focus({preventScroll:true});
+  },
+  'resume': () => {
+    const timer = state.timerState;
+    state.timerState = { ...timer,phase:'running',deadline:Date.now()+timer.remaining*1000 };
+    persist(); render();
+    main.querySelector('[data-action="pause"]')?.focus({preventScroll:true});
+  },
+  'end-timer': () => confirm('结束本次活动？','结束计时后，可以记录本次实际结果。','确认结束',() => { endTimer(); go('feedback'); }),
+  'later': () => {
+    state.timerState.phase = 'recorded';
+    state.executionFeedback = '未知'; persist(); go('home');
+  },
+  'sleep-request': openAccess,
+  'skip-access': () => answerSleep(),
+  'toggle-device': () => { deviceConnected = !deviceConnected; render(); main.querySelector('[data-action="toggle-device"]').focus(); },
+  'revoke': () => {
+    recordAccess = null; render(); main.querySelector('h1').focus({preventScroll:true}); message('已撤回本次读取');
+  },
+  'risk-demo': () => { consultMode = 'risk'; recordAccess = null; render(true); },
+  'help-demo': () => confirm('专业求助指引示意','正式渠道、入口和提示文案将在专业审核后配置。','返回咨询页',() => {}),
+  'save-meal': () => {
+    if (!estimate || estimate.grams !== Number(grams)) return;
+    state.savedMeal = { ...estimate }; persist(); render();
+    main.querySelector('[data-action="save-meal"]').focus({preventScroll:true});
+    message('饮食示例已保存');
+  },
+  'ask-sleep': () => { chatText = sleepQuestion; replyToQuestion(); },
+  'ask-nutrition': () => { chatText = prompts[1].text; fromAsk('nutrition'); },
+  'ask-plan': () => { chatText = prompts[2].text; fromAsk('change'); },
+  'ask-environment': () => { chatText = prompts[3].text; setEnvironment('杭州','今晚'); fromAsk('environment'); }
+};
+document.addEventListener('click', event => {
+  const button = event.target.closest('[data-action]');
+  if (button && Object.hasOwn(actions,button.dataset.action)) actions[button.dataset.action]();
+  if (event.target.closest('a[href="#main"]')) { event.preventDefault(); main.focus(); }
+});
+document.addEventListener('input', event => {
+  const field = event.target;
+  if (field.form?.id === 'change-form') conditions[field.name] = field.value;
+  if (field.id === 'question') chatText = field.value;
+  if (field.id === 'grams') {
+    grams = field.value;
+    if (estimate && Number(grams) !== estimate.grams) {
+      estimate = null;
+      document.getElementById('nutrition-output').innerHTML = notice('份量已修改','重新估算后可保存新的结果。');
+      field.form.querySelector('button').textContent = '估算热量';
+    }
+  }
+});
+document.addEventListener('change', event => {
+  const field = event.target;
+  if (field.form?.id === 'environment-form') {
+    const form = new FormData(field.form);
+    setEnvironment(form.get('city'),form.get('when'));
+  }
+  if (field.form?.id === 'feedback-form') {
+    feedbackChoice = field.value;
+    field.form.querySelector('button').disabled = false;
+  }
+});
+const forms = {
+  'change-form': values => {
+    conditions = Object.fromEntries(values);
+    const minutes = Number(conditions.minutes);
+    if (!Number.isFinite(minutes) || minutes <= 0) return validate('minutes','请输入大于 0 的剩余分钟数。');
+    assess();
+  },
+  'feedback-form': values => {
+    const value = values.get('feedback');
+    if (!state.timerState || !['做了','改了','没做'].includes(value)) return;
+    state.executionFeedback = value; state.timerState.phase = 'recorded';
+    feedbackChoice = ''; persist(); go('home'); message('已保存运动结果');
+  },
+  'auth-form': values => {
+    const sample = values.get('sample');
+    if (sleepSamples.some(item => item.id === sample)) answerSleep(sample);
+  },
+  'record-form': values => {
+    const minutes = Number(values.get('minutes'));
+    if (!Number.isInteger(minutes) || minutes < 1 || minutes > 1440) return validate('record-minutes','请输入 1 到 1440 之间的整数分钟。');
+    const updated = new Intl.DateTimeFormat('zh-CN',{hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date());
+    demoRecords.push({ id:`added-${demoRecords.length}`,label:'手动录入 · 本次示例',minutes,date:'今天',updated });
+    go('records'); message('已添加手动示例记录');
+  },
+  'nutrition-form': values => {
+    grams = values.get('grams');
+    const amount = Number(grams);
+    if (!Number.isFinite(amount) || amount <= 0 || amount > 10000) return validate('grams','请输入大于 0 且不超过 10000 的克数。');
+    estimate = { grams:amount, kcal:Math.round(amount*1.16) };
+    render();
+    const result = document.querySelector('#nutrition-output h2');
+    result.tabIndex = -1; result.focus();
+  },
+  'environment-form': () => refreshEnvironment(),
+  'ask-form': values => { chatText = values.get('question'); replyToQuestion(); }
+};
+document.addEventListener('submit', event => {
+  event.preventDefault();
+  const form = event.target;
+  if (!Object.hasOwn(forms,form.id)) return;
+  formErrors = {};
+  forms[form.id](new FormData(form));
+});
+window.addEventListener('hashchange', event => {
+  formErrors = {};
+  const previous = new URL(event.oldURL).hash;
+  if (previous === '#result' && route() !== 'timer' && !draftPlan?.confirmed) draftPlan = null;
+  if (route() === 'home') { historyFromAsk = ''; feedbackChoice = ''; }
+  if (previous === '#consult' && route() === 'home') consultMode = 'idle';
+  render(true);
+});
+document.addEventListener('visibilitychange', () => { if (!document.hidden) updateClock(); });
+setInterval(updateClock,500);
+render();
+</script>
+</body>
+</html>
