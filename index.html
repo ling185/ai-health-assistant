@@ -73,6 +73,12 @@ SOFTWARE.
   .trend-chart{display:block;width:100%;max-width:36rem;margin:.6rem auto .3rem}
   .trend-chart text{font-size:9px;fill:#425773}
   .metric-list{margin:.4rem 0;font-size:.875rem;color:#425773}
+  .tonight-task{border-top:1px solid #d2def0;padding-top:.75rem}
+  .tonight-events{padding:0 .2rem 0 1.15rem;list-style:decimal;font-size:.875rem;color:#425773}
+  .tonight-events li{margin:.3rem 0}
+  .tonight-option{border:1px solid #d2def0;border-radius:10px;padding:.7rem}
+  .tonight-draft{border-color:#7098e4;background:#eef4ff}
+  .tonight-task summary{min-height:40px;padding:.45rem 0}
   .metric-row{display:flex;justify-content:space-between;align-items:center;gap:.5rem;border-top:1px solid #d2def0;margin-top:.55rem;font-size:.875rem}
   .header-search{white-space:nowrap;padding-inline:.5rem;font-size:.875rem}
   .header-search span{display:grid;place-items:center}
@@ -269,7 +275,7 @@ function home() {
 
 
 function planView() {
-  const confirmed=todayWorkout()?.confirmed;
+  const confirmed=todayWorkout()?.confirmed || [...originalWorkouts(),...workoutBackups()].some(workoutOptionConfirmed);
   return page('今日运动详情','home','选择原计划或一项备选，再开始计时和记录。')+
     `<div class="space-y-3">${workoutPlansView(true)}
     ${link(confirmed?'重新核对今日计划':'去核对今日计划',demoRoute('day'),'secondary','w-full')}
@@ -1173,7 +1179,13 @@ function workoutRun() {
   const run=demo.execution.day.activity;
   return run?.timerState && (!run.date || run.date===scheduleDate().id) ? run : null;
 }
+function workoutOptionConfirmed(item) {
+  const workout=todayWorkout();
+  return !!(workout && !workout.rest && (workout.confirmed || item.agentProof));
+}
 function workoutIssue(item) {
+  if(item.agentProof) return savedTonightIssue(item);
+  if(item.agentNeedsReview) return '改期后请按新时段重新核对天气。';
   if(dayPhase()!==4) return '请先核对下班时间、晚餐和天气。';
   if(item.plan.outdoor && matchingRain()) return '示例天气有雨';
   if(item.start<mealEnd()) return '预计用餐结束后赶不上开始时间';
@@ -1195,7 +1207,7 @@ function workoutBackups() {
   return plan?[{id:legacy.value,plan,start:legacy.start??mealEnd()}]:[];
 }
 function workoutOption(item,detail,enabled) {
-  const issue=dayPhase()===4 ? workoutIssue(item) : '';
+  const issue=dayPhase()===4 || item.agentProof || item.agentNeedsReview ? workoutIssue(item) : '';
   return `<div class="rounded-lg border border-line p-3">
     <label class="flex items-start gap-2">${detail?`<input class="mt-1" type="radio" name="workout-choice" value="${escapeHtml(item.id)}" ${workoutSelection===item.id?'checked':''} ${!enabled || issue?'disabled':''}>`:''}
     <span><strong>${escapeHtml(item.plan.name)}</strong><span class="block text-sm text-muted">${atMinute(item.start)} · ${total(item.plan)} 分钟${issue?' · '+issue:''}</span></span></label>
@@ -1221,15 +1233,15 @@ function workoutPlansView(detail) {
   const originals=originalWorkouts();
   const backups=workoutBackups();
   const run=workoutRun();
-  const canStart=!!workout?.confirmed && !workout.rest;
-  return `${detail && !workout?.confirmed?notice('未确认','核对并确认今日安排后可选择一项执行。'):''}
+  const canStart=[...originals,...backups].some(workoutOptionConfirmed);
+  return `${detail && !canStart&&!workout?.confirmed?notice('未确认','核对并确认今日安排后可选择一项执行。'):''}
     ${card(`<h2 class="font-bold">${detail?'原计划':'运动确认 · 原计划'}</h2>
-    <div class="mt-2 space-y-2">${originals.length?originals.map(item=>workoutOption(item,detail,canStart&&!run)).join(''):'<p class="text-sm text-muted">今天暂无原计划。</p>'}</div>
+    <div class="mt-2 space-y-2">${originals.length?originals.map(item=>workoutOption(item,detail,workoutOptionConfirmed(item)&&!run)).join(''):'<p class="text-sm text-muted">今天暂无原计划。</p>'}</div>
     ${detail?'':action('调整原计划','edit-workout-original','secondary','mt-3 w-full')}
     ${!detail&&editingOriginal?originalWorkoutForm(originals[0]):''}`)}
     ${card(`<div class="flex flex-wrap items-center justify-between gap-2"><h2 class="font-bold">备选方案</h2>${action('推荐备选方案','recommend-today','secondary')}</div>
     <p class="mt-2 text-sm text-muted">原计划做不了时，可从备选中选一项执行。</p>
-    <div class="mt-2 space-y-2">${backups.length?backups.map(item=>workoutOption(item,detail,canStart&&!run)).join(''):'<p class="text-sm text-muted">暂无备选方案。</p>'}</div>
+    <div class="mt-2 space-y-2">${backups.length?backups.map(item=>workoutOption(item,detail,workoutOptionConfirmed(item)&&!run)).join(''):'<p class="text-sm text-muted">暂无备选方案。</p>'}</div>
     ${backups.length?action(editingBackups?'完成调整':'调整备选方案','edit-workout-backups','text-action','mt-2 w-full'):''}`)}
     ${recommendationView()}
     ${demoNotice?notice('请核对安排',escapeHtml(demoNotice),'warning'):''}
@@ -1306,10 +1318,8 @@ function confirmWorkout(rest=false) {
 }
 function startWorkoutChoice() {
   refreshV02();
-  const workout=todayWorkout();
   if(workoutRun()) return resumeOrStart('day','activity');
-  const item=workout?.confirmed && !workout.rest
-    ? [...originalWorkouts(),...workout.backups].find(option=>option.id===workoutSelection) : null;
+  const item=[...originalWorkouts(),...workoutBackups()].find(option=>option.id===workoutSelection && workoutOptionConfirmed(option));
   if(!item || workoutIssue(item)) {
     demoNotice=item?workoutIssue(item):'请选择一项可执行的原计划或备选方案。';
     render(); return;
@@ -1358,6 +1368,7 @@ function simulateDayWeatherFailure() {
 
 const reviewItems={ A:'训练 A',B:'训练 B',meal:'晚餐',outdoor:'户外散步',activity:'今晚活动' };
 function reviewVersion(flow,item) {
+  if(flow==='day'&&item==='assistant-workout') return JSON.stringify(todayWorkout());
   return flow==='week' ? demo.week.items[item].version : demo.day[item].version;
 }
 function reviewDependencies(flow,item,choice,manual) {
@@ -1527,6 +1538,7 @@ function resetDemo() {
       demo.execution[flow]={};
       demo.trial[flow]=initialTrial();
       if (flow==='day') {
+        tonightTask=null;
         dayWeatherRequest++;
         dayWeather={status:'stale',updated:null,city:'杭州',when:'今晚'};
         dayMat=''; taskReturn=null;
@@ -1826,6 +1838,11 @@ function undoIssue(flow,entry) {
     if(hasActiveRun(flow,item)) return '这项计划正在计时或等待反馈，请先处理本次执行。';
     return weekConflict(previous,item);
   }
+  if(item==='assistant-workout') {
+    if(previous.after!==JSON.stringify(todayWorkout())) return '今日安排已有更新，请核对后再撤回。';
+    if(workoutRun()) return '今天已有运动执行记录，请从今日详情查看。';
+    return '';
+  }
   if(hasActiveRun('day','activity')) return '今晚的运动正在计时或等待反馈，请先处理这次执行。';
   if(item==='activity'&&['做了','改了','没做'].includes(demo.execution.day.activity?.executionFeedback)) return '这项活动已有实际结果，保留已记录的执行。';
   const meal=item==='meal'?previous:demo.day.meal;
@@ -1851,6 +1868,10 @@ function requestUndo(button) {
     if(issue) { demoNotice=issue; showUndoHistory(); return; }
     const {item,previous}=currentEntry;
     if(flow==='week') currentGroup.items[item]={...previous,version:version+1};
+    else if(item==='assistant-workout') {
+      if(previous.workout) currentGroup.workout=previous.workout;
+      else delete currentGroup.workout;
+    }
     else {
       currentGroup[item]={...previous,version:version+1};
       if(dayPlan(currentGroup.activity.value)) currentGroup.activity.needsReview=true;
@@ -2129,6 +2150,7 @@ let quickQuestion='';
 let quickReply='';
 let quickDestination='';
 let quickDraft=null;
+let quickTonight=false;
 
 const shortcuts=[
   {title:'本周计划',route:'week',keywords:'日历 添加计划 改计划 修改 周计划 变更撤回',text:'按日期查看和调整安排'},
@@ -2208,6 +2230,7 @@ function profileForm(profile) {
     <label class="block">常用运动时间<input type="time" class="field" name="time" value="${escapeHtml(profile.time)}"></label>
     <label class="block">运动地点偏好<select name="venue" class="field"><option value="any">均可</option><option value="home" ${profile.venue==='home'?'selected':''}>室内／居家</option><option value="outdoor" ${profile.venue==='outdoor'?'selected':''}>户外</option></select></label>
     <label class="block">可用器材<select name="equipment" class="field"><option value="">未设置</option><option value="none" ${profile.equipment==='none'?'selected':''}>优先无器材</option><option value="mat" ${profile.equipment==='mat'?'selected':''}>有瑜伽垫</option></select></label>
+    <label class="flex items-center gap-2"><input type="checkbox" name="weekday-home" ${profile.weekdayHome?'checked':''}>工作日优先居家运动</label>
     <button class="action primary w-full">保存档案</button>
   </form>`;
 }
@@ -2265,16 +2288,22 @@ function exerciseLogView() {
   const rows=[...recorded.values()].sort((a,b)=>b.date.localeCompare(a.date));
   return page('运动记录','profile','查看已保存的实际结果。')+`<div class="space-y-3">${rows.length?rows.map(item=>card(`
     <h2 class="font-bold">${escapeHtml(item.name)}</h2><p class="mt-2 text-sm text-muted">${escapeHtml(item.date)} · ${escapeHtml(item.outcome)}
-    ${item.key?.startsWith('original-')||item.key==='weekly'?' · 原计划':['short','gentle','backup'].includes(item.key)?' · 备选方案':''}
+    ${item.key?.startsWith('original-')||item.key==='weekly'?' · 原计划':(['short','gentle','backup'].includes(item.key)||item.key?.startsWith('agent-'))?' · 备选方案':''}
     ${item.reason?' · '+escapeHtml(item.reason):''}</p>`)).join(''):notice('暂无执行记录','从今日运动详情开始运动，完成后保存结果。')}</div>`;
 }
 function openQuickAssistant() {
   const panel=document.getElementById('quick-panel');
   quickQuestion=''; quickReply=''; quickDestination=''; quickDraft=null;
+  const task=tonightCurrent();
+  quickTonight=!!task;
+  if(task) {
+    refreshV02();
+    resolveTonight(task);
+  }
   renderQuickAssistant();
   if(!panel.open) panel.showModal();
   document.getElementById('quick-launch').setAttribute('aria-expanded','true');
-  document.getElementById('quick-question').focus();
+  document.getElementById('quick-question').focus({preventScroll:true});
 }
 function closeQuickAssistant() {
   document.getElementById('quick-panel').close();
@@ -2283,10 +2312,14 @@ function renderQuickAssistant() {
   document.getElementById('quick-content').innerHTML=`<div class="calendar-heading"><h2 id="quick-title" class="font-bold">问问健康助手</h2><button type="button" data-action="quick-close" class="action text-action">关闭</button></div>
     ${route()==='week'?`<p class="text-sm text-muted">当前选中 ${calendarDate}</p>`:''}
     <form id="quick-form" class="mt-2 space-y-2"><label class="block">你的问题<textarea id="quick-question" name="question" class="field" rows="2" required maxlength="240" placeholder="例如：加班了，怎么调整运动？">${escapeHtml(quickQuestion)}</textarea></label><button class="action primary w-full">发送</button></form>
+    ${!quickTonight?`<details class="mt-2"><summary class="font-semibold">试试今晚运动临时调整</summary>
+      ${tonightExamples.map((example,i)=>`<button type="button" class="action secondary mt-2 w-full" data-action="tonight-example" data-example="${i}">${example}</button>`).join('')}</details>`:''}
+    <div id="tonight-content" class="mt-2"></div>
     ${quickReply?`<div class="notice mt-3" aria-live="polite">${escapeHtml(quickReply)}</div>`:''}
     ${quickDraft?action('核对计划草稿','quick-create','secondary','mt-2 w-full'):''}
     ${quickDestination?`<a class="action secondary mt-2 w-full" href="#${quickDestination}">打开相关功能</a>`:''}
     ${link('进入完整健康助手','ask','text-action','mt-2 w-full')}`;
+  if(quickTonight) renderTonightPanel();
 }
 function respondQuick(text) {
   const inCalendar=route()==='week';
@@ -2294,6 +2327,13 @@ function respondQuick(text) {
   quickQuestion=text.trim();
   quickDraft=null;
   quickDestination='';
+  quickReply='';
+  if(tonightIntent(quickQuestion)) {
+    handleTonightInput(quickQuestion);
+    document.querySelector('#tonight-content [aria-live]')?.scrollIntoView({block:'nearest'});
+    return;
+  }
+  quickTonight=false;
   if(/添加|安排/.test(quickQuestion) && !/调整|取消|改到|怎么/.test(quickQuestion)) {
     quickDraft=parseNaturalPlan(quickQuestion);
     if(!quickDraft.day && !/下周|明天|后天/.test(quickQuestion)) quickDraft.day=weekdays[weekDayIndex(date)];
@@ -2368,7 +2408,7 @@ Object.assign(forms,{
     if(!Number.isInteger(goal)||goal<1||goal>14) return;
     refreshV02();
     demo.week.goal=goal;
-    demo.profile={...profileData(),time:String(values.get('time')??''),venue:values.get('venue'),equipment:values.get('equipment')};
+    demo.profile={...profileData(),time:String(values.get('time')??''),venue:values.get('venue'),equipment:values.get('equipment'),weekdayHome:values.has('weekday-home')};
     if(demo.profile.equipment) demo.preferences.noEquipment=demo.profile.equipment==='none';
     profileEditing=false;
     persistV02(); render(); message('已保存健康档案');
@@ -2403,6 +2443,450 @@ document.addEventListener('change',event=>{
     movementFilter=event.target.value; render(); document.getElementById('movement-filter').focus();
   }
 });
+
+const tonightExamples=[
+  '今晚下雨，吃完饭还有 20 分钟，散步怎么改？',
+  '帮我看看今晚下不下雨，再决定散步要不要改。'
+];
+const tonightRoutines={
+  'easy-12':{name:'居家轻量活动',prep:2,activity:10,mat:false},
+  short:plans.short,
+  backup:plans.backup
+};
+const weatherMaxAge=10*60*1000;
+let tonightTask=null;
+let tonightSequence=0;
+
+function tonightEvent(task,text) {
+  if(task.events.at(-1)!==text) task.events.push(text);
+  if(task.events.length>24) task.events.shift();
+}
+function tonightCurrent() {
+  return tonightTask?.date===scheduleDate().id ? tonightTask : null;
+}
+function tonightPlans() {
+  return originalWorkouts().filter(item=>/散步|健走|步行/.test(item.plan.name));
+}
+function tonightTarget(task) {
+  return tonightPlans().find(item=>item.id===task.targetId);
+}
+function tonightSignature(item) {
+  const weekly=item.id.startsWith('original-') && demo.week.items[item.id.slice('original-'.length)];
+  return JSON.stringify([scheduleDate().id,item.id,item.start,item.version,item.plan,weekly||null]);
+}
+function newTonightTask() {
+  return {date:scheduleDate().id,targetId:'',city:demo.day.weather?.date===scheduleDate().id?demo.day.weather.city:
+      environment.status==='ready'&&environment.when==='今晚'?environment.city:'',
+    minutes:null,mat:null,givenWeather:'',query:false,request:null,weather:null,weatherMode:'sample',
+    candidates:[],events:[],ignored:[],applied:[],rev:0,expanded:false,draft:null,notice:'',result:'',preferenceDraft:false};
+}
+function tonightWindow(task,item) {
+  const confirmedMeal=demo.day.workDate===task.date && demo.day.meal.confirmed;
+  const start=confirmedMeal?Math.max(item.start,mealEnd()):item.start;
+  const next=originalWorkouts().filter(x=>x.id!==item.id && x.start+total(x.plan)>start)
+    .map(x=>Math.max(start,x.start));
+  const boundary=Math.min(1440,...next,...(demo.day.workDate===task.date&&demo.day.priority?[restMinute]:[]));
+  const available=Math.max(0,Math.min(task.minutes??Math.max(0,item.start+total(item.plan)-start),boundary-start));
+  return {start,available,confirmedMeal};
+}
+function tonightWeatherKey(task,item) {
+  return JSON.stringify([task.city,task.date,item.start,total(item.plan)]);
+}
+function usableTonightWeather(task,item) {
+  return task.weather?.key===tonightWeatherKey(task,item) && task.weather.expires>Date.now() && task.weather.status==='ready'
+    ? task.weather : null;
+}
+function tonightForecast(city,mode,key) {
+  return new Promise(resolve=>setTimeout(()=>{
+    const sample=environmentSamples[city+'-今晚'];
+    const status=mode==='timeout'?'timeout':mode==='expired'?'expired':!sample||mode==='missing'?'missing':'ready';
+    resolve({key,status,weather:status==='ready'?(city==='杭州'?'rain':'clear'):'',
+      expires:Date.now()+(status==='expired'?-1:weatherMaxAge)});
+  },city==='杭州'?520:360));
+}
+function invalidateTonight(task,clearDraft=true) {
+  task.rev++;
+  if(clearDraft && task.draft) {
+    task.draft=null;
+    task.notice='条件已变更，之前的草稿已失效。请核对新的方案。';
+  }
+}
+function tonightWeatherResult(task,item) {
+  if(task.givenWeather) return task.givenWeather;
+  return usableTonightWeather(task,item)?.weather??'';
+}
+function computeTonight(task,item) {
+  const prior=task.candidates;
+  const weather=tonightWeatherResult(task,item);
+  const window=tonightWindow(task,item);
+  const canUseMat=task.mat ?? (profileData().equipment==='mat' && !task.ignored.includes('mat'));
+  const pool=Object.entries(tonightRoutines)
+    .filter(([,plan])=>total(plan)<=window.available)
+    .map(([id,plan])=>({id:'agent-'+item.id+'-'+id,plan,start:window.start}));
+  task.applied=[];
+  const hasMatOption=pool.some(candidate=>candidate.plan.mat);
+  if(task.mat===null && hasMatOption && !task.ignored.includes('mat')){
+    if(profileData().equipment==='mat') task.applied.push({key:'mat',label:'有瑜伽垫'});
+
+  }
+  task.candidates=pool.filter(candidate=>!candidate.plan.mat || canUseMat);
+  if(task.mat===null && task.candidates.length>1 && !task.ignored.includes('mat') &&
+    (demo.preferences.noEquipment || profileData().equipment==='none')) task.applied.push({key:'mat',label:'优先无需器材'});
+  if(task.applied.some(item=>item.label==='优先无需器材')) task.candidates.sort((a,b)=>total(a.plan)-total(b.plan));
+  for(const used of task.applied) {
+    if(!task.events.includes('已参考你保存的偏好：'+used.label)) tonightEvent(task,'已参考你保存的偏好：'+used.label);
+  }
+  task.canKeep=(!item.plan.outdoor||weather==='clear') && item.start>=window.start && total(item.plan)<=window.available;
+  const homePreference=task.canKeep && item.plan.outdoor && task.candidates.length && weekDayIndex(task.date)<5 &&
+    profileData().weekdayHome && !task.ignored.includes('home');
+  if(homePreference) {
+    task.applied.push({key:'home',label:'工作日优先居家'});
+    tonightEvent(task,'已参考你保存的偏好：工作日优先居家');
+  }
+  task.result=task.canKeep?(homePreference?'原计划可以保留。已按工作日偏好优先提供室内备选。':'原计划可以保留。'):
+    item.plan.outdoor && !weather?'户外安排待核对。':item.plan.outdoor&&weather==='rain'?'按当前下雨条件，建议考虑室内备选。':'原计划与当前可用时间有冲突。';
+  if(task.candidates.length) task.result+=' 可选 '+task.candidates.length+' 条室内备选。';
+  else task.result+=' 当前时段没有合适的备选，可以手动核对安排。';
+  if(task.changedMinutes) {
+    if(prior.length && total(prior[0].plan)>window.available) task.result='之前的备选需要 '+total(prior[0].plan)+' 分钟。'+task.result;
+    tonightEvent(task,'已按 '+task.minutes+' 分钟重新筛选');
+    task.changedMinutes=false;
+  } else tonightEvent(task,'已按当前条件筛选室内备选');
+  task.wait='';
+}
+function resolveTonight(task,{retry=false}={}) {
+  const items=tonightPlans();
+  if(!items.length) {
+    task.targetId='';
+    task.candidates=[];
+    task.wait='missing-plan';
+    task.result='今晚没有找到散步计划。你可以先手动添加。';
+    return;
+  }
+  if(!tonightTarget(task) && items.length===1) task.targetId=items[0].id;
+  const item=tonightTarget(task);
+  if(!item) {
+    task.wait='target';
+    task.result='今晚有多项散步计划，请先选择要调整的一项。';
+    return;
+  }
+  const signature=tonightSignature(item);
+  if(task.signature!==signature) {
+    if(task.signature) invalidateTonight(task);
+    task.signature=signature;
+    tonightEvent(task,'已找到今晚的散步安排 · '+item.plan.name+' '+atMinute(item.start));
+  }
+  if(!task.query || task.givenWeather) {
+    task.request=null;
+    computeTonight(task,item);
+    return;
+  }
+  if(!task.city) {
+    task.candidates=[]; task.canKeep=false;
+    task.wait='city';
+    task.result='你今晚在哪个城市散步？';
+    return;
+  }
+  const key=tonightWeatherKey(task,item);
+  if(!retry && usableTonightWeather(task,item)) {
+    tonightEvent(task,'已沿用适用于当前时段的天气结果');
+    computeTonight(task,item);
+    return;
+  }
+  if(!retry && task.request?.key===key) return;
+  if(!retry && task.weather?.key===key && task.weather.status!=='ready') {
+    computeTonight(task,item);
+    return;
+  }
+  const request={key,seq:++tonightSequence};
+  task.request=request;
+  task.wait='weather';
+  task.result='正在查询散步时段的天气（本地示例）。';
+  tonightEvent(task,'已发出示例天气查询 · '+task.city+' '+atMinute(item.start)+'–'+atMinute(item.start+total(item.plan)));
+  tonightForecast(task.city,task.weatherMode,key).then(result=>{
+    refreshV02();
+    const current=tonightTarget(task);
+    if(tonightCurrent()!==task||task.request!==request||!current||request.key!==tonightWeatherKey(task,current)) return;
+    task.request=null;
+    task.weather=result;
+    tonightEvent(task,result.status==='ready'
+      ? '收到示例天气 · '+(result.weather==='rain'?'有雨':'晴')
+      : {timeout:'示例天气查询超时，户外安排待核对',expired:'示例天气结果已过期，户外安排待核对',missing:'示例天气缺测，户外安排待核对'}[result.status]);
+    computeTonight(task,current);
+    if(document.getElementById('quick-panel').open && quickTonight) renderTonightPanel();
+  });
+}
+function setTonightConditions(task,values) {
+  for(const [key,value] of Object.entries(values)){
+    if(task[key]===value) continue;
+    if(key==='minutes') task.changedMinutes=task.minutes!==null || task.candidates.length>0;
+    if(key==='city'||key==='givenWeather') task.request=null;
+    if(key==='city') task.weather=null;
+    task[key]=value;
+    invalidateTonight(task);
+  }
+  resolveTonight(task);
+}
+function tonightIntent(text) {
+  const active=tonightCurrent();
+  return /今晚|今天|今晚的/.test(text)&&/散步|健走|步行/.test(text)&&!/添加|新建/.test(text)
+    || !!active&&(/\d+\s*分钟|[零一二两三四五六七八九十]+分钟|去.+[市练]|(?:杭州|北京|上海|深圳|广州|成都|南京|苏州|武汉|西安|重庆)|城市|地点|瑜伽垫|器材|查天气|以后.*居家|改到|改为/.test(text));
+}
+function handleTonightInput(text) {
+  refreshV02();
+  const task=tonightTask=tonightCurrent()??newTonightTask();
+  quickTonight=true;
+  task.notice='';
+  const value=text.trim();
+  if(/以后.*居家/.test(value)) {
+    task.preferenceDraft=true;
+    renderQuickAssistant();
+    return;
+  }
+  const matches=[...value.matchAll(/([0-9]{1,3}|[零一二两三四五六七八九十]{1,4})\s*分钟/g)];
+  const count=matches.at(-1)?.[1];
+  const minutes=count?chineseHour(count):null;
+  const city=value.match(/(?:地点|城市)(?:改为|改到|是|换成|[：:])\s*([\p{Script=Han}]{2,12}?)(?:市|[，。,.\s]|$)/u)?.[1]
+    ?? value.match(/杭州|北京|上海|深圳|广州|成都|南京|苏州|武汉|西安|重庆/)?.[0]
+    ?? (task.wait==='city'&&/^[\p{Script=Han}]{2,12}$/u.test(value)?value.replace(/市$/,''):'');
+  const ask=/查(?:查|询)?(?:一下)?天气|下不下雨|会不会下雨|看看.{0,12}天气|天气预报/.test(value);
+  const given=ask?'':/晴天|天气晴|不下雨/.test(value)?'clear':/下雨|雨天/.test(value)?'rain':'';
+  const changes={};
+  if(minutes!==null && validTonightMinutes(minutes)) changes.minutes=minutes;
+  if(city) changes.city=city;
+  if(ask) Object.assign(changes,{query:true,givenWeather:''});
+  else if(given) Object.assign(changes,{givenWeather:given,query:false});
+  if(/没有瑜伽垫|没带瑜伽垫|不用器材|无器材/.test(value)) changes.mat=false;
+  else if(/有瑜伽垫|可以用瑜伽垫/.test(value)) changes.mat=true;
+  if(/今天可以出门|本次不按.{0,8}居家/.test(value) && !task.ignored.includes('home')) { task.ignored.push('home'); invalidateTonight(task); }
+  setTonightConditions(task,changes);
+  const slot=/改到|改期|改为/.test(value)?parseNaturalPlan(value).time:'';
+  if(slot && tonightTarget(task)) createTonightDraft(task,'reschedule',minutesAt(slot));
+  else renderQuickAssistant();
+}
+function validTonightMinutes(value) {
+  return Number.isInteger(value)&&value>=0&&value<=480;
+}
+function tonightConditionLabel(task,item) {
+  const window=tonightWindow(task,item);
+  const weather=tonightWeatherResult(task,item);
+  const receipt=task.givenWeather?'用户提供':weather?'本地示例':'待核对';
+  const weatherDesc=weather==='rain'?'有雨':weather==='clear'?'晴':'未确认';
+  return [task.minutes!==null?`可用 ${window.available} 分钟（用户提供 ${task.minutes} 分钟）`:
+    `可用 ${window.available} 分钟（${window.confirmedMeal?'按已确认用餐时间':'沿用原计划时段'}）`,
+    task.city?`地点 ${task.city}`:null,
+    `天气 ${weatherDesc}（${receipt}）`,
+    task.mat!==null?(task.mat?'本次有瑜伽垫':'本次无需器材'):null].filter(Boolean);
+}
+function tonightDraftText(draft) {
+  return draft.type==='backup'?draft.candidate.plan.name+' · '+total(draft.candidate.plan)+' 分钟':
+    draft.type==='keep'?'保留原计划':'改至 '+atMinute(draft.start)+' 开始';
+}
+function renderTonightPanel() {
+  const content=document.getElementById('tonight-content');
+  if(!content) return;
+  const task=tonightCurrent();
+  if(!task) { content.innerHTML=''; return; }
+  const item=tonightTarget(task);
+  content.innerHTML=`<section class="tonight-task space-y-2" aria-label="今晚运动临时调整">
+    <p class="text-sm text-muted">今晚运动临时调整 · ${task.date}</p>
+    <p class="notice" role="status" aria-live="polite">${escapeHtml(task.result)}</p>
+    ${task.notice?`<p class="text-sm text-muted" role="status">${escapeHtml(task.notice)}</p>`:''}
+    ${task.wait==='missing-plan'?action('手动添加散步计划','tonight-add','secondary','w-full'):''}
+    ${task.wait==='target'?tonightPlans().map(option=>`<button type="button" class="action secondary w-full" data-action="tonight-target" data-item="${escapeHtml(option.id)}">${escapeHtml(option.plan.name)} · ${atMinute(option.start)}</button>`).join(''):''}
+    ${item? `<h3 class="font-bold">原计划 · ${escapeHtml(item.plan.name)}</h3><p class="text-sm text-muted">${atMinute(item.start)} · ${total(item.plan)} 分钟</p>
+      <p class="text-sm text-muted">${tonightConditionLabel(task,item).map(escapeHtml).join(' · ')}</p>
+      <details id="tonight-conditions" ${task.wait==='city'||task.editing?'open':''}>
+        <summary class="font-semibold">更正条件</summary>
+        <form id="tonight-condition-form" class="space-y-2 mt-2">
+          <label class="block">本次还剩几分钟<input class="field" name="minutes" type="number" min="0" max="480" value="${task.minutes??''}"></label>
+          <label class="block">城市<input class="field" name="city" maxlength="12" value="${escapeHtml(task.city)}" ${task.wait==='city'?'required':''}></label>
+          <label class="block">本次器材<select name="mat" class="field"><option value="">沿用现有信息</option><option value="yes" ${task.mat===true?'selected':''}>有瑜伽垫</option><option value="no" ${task.mat===false?'selected':''}>不用器材</option></select></label>
+          <button class="action secondary w-full">更新条件</button>
+        </form>
+      </details>
+      ${task.query?`<details class="text-sm"><summary>天气示例设置</summary><label class="block">示例天气回执<select id="tonight-weather-mode" class="field">${[['sample','按城市返回'],['timeout','超时'],['expired','过期'],['missing','缺测']].map(([key,label])=>`<option value="${key}" ${key===task.weatherMode?'selected':''}>${label}</option>`).join('')}</select></label>
+        ${action('重新查询示例天气','tonight-retry','secondary','mt-2 w-full')}</details>`:''}
+      ${task.events.length?`<details id="tonight-progress" ${task.expanded?'open':''}><summary class="font-semibold">处理进度</summary><ol class="tonight-events">${task.events.map(event=>`<li>${escapeHtml(event)}</li>`).join('')}</ol></details>`:''}
+      ${task.applied.length&&!task.wait?`<div class="notice"><p class="text-sm">来自健康档案 · ${task.applied.map(p=>escapeHtml(p.label)).join('、')}</p>${action('仅本次忽略','tonight-ignore','text-action','w-full')}</div>`:''}
+      ${task.ignored.length&&!task.wait?`<p class="text-sm text-muted">本次已忽略所选偏好。长期偏好保留。</p>`:''}
+      ${task.preferenceDraft?`<div class="notice"><p>将「工作日优先居家」保存为长期偏好？</p>${action('确认保存偏好','tonight-save-pref','secondary','w-full')}${action('取消保存偏好','tonight-cancel-pref','text-action','w-full')}</div>`:''}
+      ${!task.wait?`<div class="space-y-2">${task.canKeep?action('保留原计划','tonight-keep','secondary','w-full'):''}
+        ${task.candidates.map(candidate=>`<div class="tonight-option"><p><strong>${escapeHtml(candidate.plan.name)}</strong></p><p class="text-sm text-muted">总耗时 ${total(candidate.plan)} 分钟（准备 ${candidate.plan.prep} 分钟） · ${candidate.plan.mat?'需要瑜伽垫':'无需器材'}</p><button type="button" class="action secondary mt-2 w-full" data-action="tonight-backup" data-item="${escapeHtml(candidate.id)}">加入备选</button></div>`).join('')}
+        ${task.candidates.length?'':link('手动核对今日安排','coordinate','secondary','w-full')}
+        ${task.rescheduling?`<form id="tonight-reschedule-form" class="space-y-2"><label class="block">修改今晚开始时间<input class="field" name="start" type="time" required></label><button class="action secondary w-full">核对新时段</button></form>`:action('本次改期','tonight-reschedule','text-action','w-full')}</div>`:''}
+      ${task.draft?`<div class="notice tonight-draft"><h3 class="font-bold">待确认草稿</h3><p>日期 ${task.date}</p><p>影响事项 ${escapeHtml(item.plan.name)}</p><p>原安排 ${atMinute(item.start)} · ${total(item.plan)} 分钟</p><p>拟操作 ${escapeHtml(tonightDraftText(task.draft))}</p><p class="text-sm text-muted">${tonightConditionLabel(task,item).map(escapeHtml).join(' · ')}</p>
+        ${action('确认草稿','tonight-commit','primary','mt-2 w-full')}${action('编辑草稿','tonight-edit-draft','secondary','mt-2 w-full')}${action('取消草稿','tonight-cancel','text-action','w-full')}</div>`:''}
+      ${task.saved?link('查看今日运动','plan','secondary','w-full'):''}` :''}
+  </section>`;
+}
+function rescheduleTonightIssue(item,start) {
+  const end=start+total(item.plan);
+  if(start<0||end>1440) return '新时段需要在今晚结束。';
+  if(demo.day.workDate===scheduleDate().id && demo.day.meal.confirmed && start<mealEnd()) return '新时段早于已确认的用餐结束时间。';
+  if(demo.day.workDate===scheduleDate().id && demo.day.priority && end>restMinute) return '新时段与已确认的休息时间冲突。';
+  if(originalWorkouts().some(other=>other.id!==item.id && start<other.start+total(other.plan) && other.start<end)) return '新时段与当天另一项运动冲突。';
+  return '';
+}
+function createTonightDraft(task,type,selection) {
+  refreshV02();
+  const item=tonightTarget(task);
+  if(!item || task.wait) return;
+  if(task.signature!==tonightSignature(item)) {
+    task.notice='原计划已变化，请复核最新安排。';
+    resolveTonight(task);
+    renderTonightPanel();
+    return;
+  }
+  const candidate=type==='backup'?task.candidates.find(x=>x.id===selection):null;
+  if(type==='backup'&&!candidate || type==='keep'&&!task.canKeep) return;
+  if(type==='reschedule') {
+    const issue=workoutRun()?'今天已有运动执行记录，无法改动原计划。':rescheduleTonightIssue(item,selection);
+    if(issue) { task.notice=issue; renderTonightPanel(); return; }
+  }
+  task.draft={stamp:[task.date,Date.now(),++tonightSequence].join('/'),rev:task.rev,signature:task.signature,type,candidate,start:selection,
+    preferences:JSON.stringify([profileData().equipment,demo.preferences.noEquipment,profileData().weekdayHome]),
+    window:JSON.stringify(tonightWindow(task,item)),expiry:type==='keep'&&!task.givenWeather?usableTonightWeather(task,item)?.expires:null};
+  task.notice='';
+  tonightEvent(task,'已生成待确认草稿 · '+tonightDraftText(task.draft));
+  renderTonightPanel();
+  document.querySelector('.tonight-draft')?.scrollIntoView({block:'nearest'});
+}
+function savedTonightIssue(item) {
+  const proof=item.agentProof;
+  if(!proof) return '';
+  if(proof.date!==scheduleDate().id || proof.expiry && proof.expiry<=Date.now()) return '天气或日期已变化，请重新核对。';
+  if(proof.meal!==confirmedTonightMeal()) return '用餐计划已变化，请重新核对。';
+  const original=originalWorkouts().find(option=>option.id===proof.original);
+  if(item.id!==proof.original && (!original || proof.sourceSignature!==tonightSignature(original))) return '原计划已变化，请重新核对备选。';
+  if(rescheduleTonightIssue({id:proof.original,plan:item.plan},item.start)) return '当天时段已变化，请重新核对。';
+  const task=tonightCurrent();
+  if(item.plan.mat && (task?.targetId===proof.original && task.mat===false || proof.mat!==true&&profileData().equipment!=='mat')) return '当前缺少瑜伽垫，请重新核对。';
+  if(task?.targetId===proof.original) {
+    if(task.minutes!==null && total(item.plan)>task.minutes) return '可用时间已缩短，请重新核对。';
+    if(item.plan.outdoor && tonightWeatherResult(task,item)==='rain') return '当前有雨，户外安排待核对。';
+  }
+  return '';
+}
+function confirmedTonightMeal() {
+  return demo.day.workDate===scheduleDate().id && demo.day.meal.confirmed ? mealEnd() : null;
+}
+function commitTonightDraft() {
+  const task=tonightCurrent();
+  const draft=task?.draft;
+  if(!draft) return;
+  refreshV02();
+  const item=tonightTarget(task);
+  const workout=todayWorkout();
+  if(!item || draft.rev!==task.rev || draft.signature!==tonightSignature(item)
+    || draft.preferences!==JSON.stringify([profileData().equipment,demo.preferences.noEquipment,profileData().weekdayHome])
+    || draft.window!==JSON.stringify(tonightWindow(task,item))
+    || draft.expiry && draft.expiry<=Date.now()
+    || draft.type==='reschedule' && (workoutRun() || rescheduleTonightIssue(item,draft.start))) {
+    invalidateTonight(task);
+    task.notice='安排或依据已变化，旧草稿无法提交。请重新核对。';
+    resolveTonight(task);
+    renderTonightPanel();
+    return;
+  }
+  if(workout?.lastTonightDraft===draft.stamp) return;
+  const proof={date:task.date,meal:confirmedTonightMeal(),original:item.id,expiry:draft.expiry??null,mat:task.mat,sourceSignature:tonightSignature(item)};
+  const before=atMinute(item.start)+' '+item.plan.name;
+  const result=tonightDraftText(draft);
+  const originals=originalWorkouts();
+  const previous=workout?structuredClone(workout):null;
+  const dest=workoutDraft();
+  if(draft.type==='backup') {
+    const candidate={...draft.candidate,agentProof:proof};
+    dest.backups=[candidate,...dest.backups.filter(old=>old.id!==candidate.id)];
+  } else {
+    dest.originals=originals.map(old=>old.id!==item.id?old:draft.type==='keep'
+      ?{...old,agentProof:proof,agentNeedsReview:false}
+      :{...old,start:draft.start,time:atMinute(draft.start),agentProof:old.plan.outdoor?null:proof,agentNeedsReview:!!old.plan.outdoor});
+  }
+  dest.lastTonightDraft=draft.stamp;
+  addHistory('day','assistant-workout','今晚运动调整',before,result,'用户在健康助手确认',{workout:previous,after:JSON.stringify(dest)});
+  noteTrial('day','confirmations');
+  persistV02();
+  task.saved=true;
+  task.draft=null;
+  task.notice='已保存 · '+result+(draft.type==='reschedule'&&item.plan.outdoor?'。户外天气需按新时段重新核对。':'');
+  if(draft.type==='reschedule'){task.canKeep=false;task.result='开始时间已更新。户外方案需按新时段核对天气。';}
+  tonightEvent(task,task.notice);
+  render();
+  renderTonightPanel();
+}
+function startTonightFromExample(index) {
+  quickQuestion=tonightExamples[index]??'';
+  quickReply=''; quickDraft=null; quickDestination='';
+  handleTonightInput(quickQuestion);
+}
+Object.assign(actions,{
+  'tonight-example':control=>startTonightFromExample(Number(control.dataset.example)),
+  'tonight-target':control=>{
+    const task=tonightCurrent();
+    if(!task) return;
+    task.targetId=control.dataset.item;
+    resolveTonight(task); renderTonightPanel();
+  },
+  'tonight-add':()=>{
+    closeQuickAssistant();
+    const date=scheduleDate().id;
+    openWeekEditor(null,{title:'户外散步',day:scheduleDate().day,time:'19:45',minutes:20},'来自快捷助手',date);
+  },
+  'tonight-retry':()=>{
+    const task=tonightCurrent(); if(!task) return;
+    invalidateTonight(task); task.notice=''; task.weather=null; task.request=null;
+    resolveTonight(task,{retry:true}); renderTonightPanel();
+  },
+  'tonight-ignore':()=>{
+    const task=tonightCurrent(); if(!task) return;
+    task.ignored.push(...task.applied.map(item=>item.key)); invalidateTonight(task);
+    tonightEvent(task,'本次已忽略此次推荐使用的健康档案偏好');
+    resolveTonight(task); renderTonightPanel();
+  },
+  'tonight-keep':()=>{const task=tonightCurrent(); if(task) createTonightDraft(task,'keep');},
+  'tonight-backup':control=>{const task=tonightCurrent(); if(task) createTonightDraft(task,'backup',control.dataset.item);},
+  'tonight-reschedule':()=>{const task=tonightCurrent(); if(task){task.rescheduling=true;renderTonightPanel();}},
+  'tonight-commit':commitTonightDraft,
+  'tonight-cancel':()=>{const task=tonightCurrent(); if(task){task.draft=null;task.notice='已取消草稿。';renderTonightPanel();}},
+  'tonight-edit-draft':()=>{
+    const task=tonightCurrent(); if(!task) return;
+    if(task.draft?.type==='reschedule') task.rescheduling=true;
+    else task.editing=true;
+    task.draft=null; task.notice=''; renderTonightPanel();
+    document.querySelector(task.rescheduling?'#tonight-reschedule-form input':'#tonight-condition-form input')?.focus();
+  },
+  'tonight-save-pref':()=>{
+    const task=tonightCurrent(); if(!task) return;
+    refreshV02();
+    demo.profile={...profileData(),weekdayHome:true}; persistV02();
+    task.preferenceDraft=false; task.notice='已保存「工作日优先居家」。'; renderTonightPanel();
+  },
+  'tonight-cancel-pref':()=>{const task=tonightCurrent(); if(task){task.preferenceDraft=false;renderTonightPanel();}}
+});
+Object.assign(forms,{
+  'tonight-condition-form':values=>{
+    const task=tonightCurrent(); if(!task) return;
+    const minutes=values.get('minutes')===''?null:Number(values.get('minutes'));
+    if(minutes!==null&&!validTonightMinutes(minutes)) return;
+    task.editing=false; task.notice='';
+    setTonightConditions(task,{minutes,city:String(values.get('city')??'').trim().replace(/市$/,''),mat:values.get('mat')===''?null:values.get('mat')==='yes'});
+    renderTonightPanel();
+  },
+  'tonight-reschedule-form':values=>{
+    const task=tonightCurrent(),clock=String(values.get('start')??'');
+    if(task&&validTime(clock)) createTonightDraft(task,'reschedule',minutesAt(clock));
+  }
+});
+document.addEventListener('change',event=>{
+  const task=tonightCurrent();
+  if(task&&event.target.id==='tonight-weather-mode') task.weatherMode=event.target.value;
+});
+document.addEventListener('toggle',event=>{
+  const task=tonightCurrent();
+  if(task && event.target.isConnected && event.target.id==='tonight-progress') task.expanded=event.target.open;
+},true);
 
 render();
 </script>
