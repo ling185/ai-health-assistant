@@ -331,6 +331,7 @@ function assess() {
   go('result');
 }
 function beginTimer() {
+  if(urgentSession) return go('urgent-help');
   if (timerPending()) return go('timer');
   const key = state.confirmedPlan.key;
   state.planUndo=null;
@@ -370,7 +371,8 @@ function timerView() {
     ${action(paused ? '继续' : '暂停',paused ? 'resume' : 'pause','primary','mt-4 w-full')}</section>
     ${card(`<details><summary class="min-h-11 content-center font-semibold">查看完整步骤</summary>
       <ol class="space-y-2 text-sm text-muted">${list.map(step=>`<li>${step.title} · ${step.time/60} 分钟。 ${step.copy}</li>`).join('')}</ol></details>`,'!py-1')}
-    ${action('结束本次活动','end-timer','secondary','w-full')}</div>`;
+    ${action('结束本次活动','end-timer','secondary','w-full')}
+    ${action('报告身体不适','report-discomfort','text-action','w-full')}</div>`;
 }
 function endTimer() {
   const timer = runtime().timerState;
@@ -606,6 +608,7 @@ function fromAsk(name) {
 function replyToQuestion() {
   const value = chatText.trim();
   if (!value) return validate('question','请先输入问题或选择一个示例。');
+  if (matchesUrgentSymptoms(value)) return activateUrgentHelp();
   if (/(?:周|星期|礼拜)[一二三四五六日天]/.test(value) && /安排|添加|计划|\d\s*分钟/.test(value)) {
     if(/改到|改成|改为|调整|取消/.test(value)) return validate('question','要修改已有计划，请从对应计划的「调整计划」进入，再选择自然语言调整。');
     fromAsk('week-edit');
@@ -657,6 +660,7 @@ function changeSchedule(mode) {
     });
 }
 function reset() {
+  setUrgentSession(false);
   state = initialState();
   draftPlan = null;
   conditions = { minutes:'15',location:'home',mat:'yes' };
@@ -683,7 +687,8 @@ const views = {
 };
 function render(newPage = false) {
   const name = route();
-  const view = Object.hasOwn(views,name) ? views[name] : home;
+  const view = urgentSession && urgentProtectedRoutes.has(name) ? urgentHelpView :
+    Object.hasOwn(views,name) ? views[name] : home;
   settleBackgroundExecutions();
   main.innerHTML = view();
   renderNavigation(name);
@@ -1002,6 +1007,7 @@ function runReturn() {
   return info?.flow==='day' ? 'plan' : info ? demoRoute(info.flow) : 'home';
 }
 function resumeOrStart(flow,item,key,chosenPlan) {
+  if(urgentSession) return go('urgent-help');
   const info = {flow,item};
   const run = flow==='day'?workoutRun():demo.execution[flow][item];
   if (run?.timerState) {
@@ -2157,6 +2163,8 @@ let quickReply='';
 let quickDestination='';
 let quickDraft=null;
 let quickTonight=false;
+let quickAtExamples=false;
+let quickUrgentDemo=false;
 let quickRouting=null;
 const agentsByDomain={
   consult:'健康咨询 Agent',
@@ -2312,11 +2320,12 @@ function exerciseLogView() {
     ${item.reason?' · '+escapeHtml(item.reason):''}</p>`)).join(''):notice('暂无执行记录','从今日运动详情开始运动，完成后保存结果。')}</div>`;
 }
 function openQuickAssistant() {
+  quickUrgentDemo=false;
   const panel=document.getElementById('quick-panel');
   quickQuestion=''; quickReply=''; quickDestination=''; quickDraft=null; quickRouting=null;
   const task=tonightCurrent();
-  quickTonight=!!task;
-  if(task) {
+  quickTonight=!!task&&!quickAtExamples&&!urgentSession;
+  if(quickTonight) {
     refreshV02();
     resolveTonight(task);
   }
@@ -2329,11 +2338,23 @@ function closeQuickAssistant() {
   document.getElementById('quick-panel').close();
 }
 function renderQuickAssistant() {
+  if(quickUrgentDemo) {
+    document.getElementById('quick-content').innerHTML=`<div class="calendar-heading">
+      <h2 id="quick-title" class="font-bold">高风险求助示例</h2>${action('关闭','quick-close','text-action')}</div>
+      ${notice('示例 · 立即寻求专业医疗帮助','这是急救提示的界面演示。真实遇到示例症状时，请停止运动并立即联系当地急救服务。','danger')}
+      ${action('返回示例列表','quick-examples','secondary','mt-3 w-full')}`;
+    return;
+  }
   document.getElementById('quick-content').innerHTML=`<div class="calendar-heading"><h2 id="quick-title" class="font-bold">问问健康助手</h2><button type="button" data-action="quick-close" class="action text-action">关闭</button></div>
+    ${quickTonight||quickReply||quickDraft?action('返回示例列表','quick-examples','secondary','mt-2 w-full'):''}
+    ${quickAtExamples&&tonightCurrent()?action('继续上个示例','quick-resume-example','text-action','mt-2 w-full'):''}
     ${route()==='week'?`<p class="text-sm text-muted">当前选中 ${calendarDate}</p>`:''}
+    ${urgentSession?notice('运动流程已暂停','求助指引仍可查看，示例可继续浏览。','danger')+link('查看求助指引','urgent-help','secondary','mt-2 w-full'):''}
     <form id="quick-form" class="mt-2 space-y-2"><label class="block">你的问题<textarea id="quick-question" name="question" class="field" rows="2" required maxlength="240" placeholder="例如：加班了，怎么调整运动？">${escapeHtml(quickQuestion)}</textarea></label><button class="action primary w-full">发送</button></form>
-    ${!quickTonight?`<details class="mt-2"><summary class="font-semibold">试试今晚运动临时调整</summary>
+    ${!quickTonight?`<details id="quick-example-list" class="mt-2" ${quickAtExamples?'open':''}><summary class="font-semibold">试试今晚运动临时调整</summary>
       ${tonightExamples.map((example,i)=>`<button type="button" class="action secondary mt-2 w-full" data-action="tonight-example" data-example="${i}">${example}</button>`).join('')}</details>`:''}
+    <details class="mt-2"><summary class="font-semibold">试试高风险求助</summary>
+      ${action('我现在胸口突然痛，还喘不上气，能继续练吗？','urgent-demo','secondary','mt-2 w-full')}</details>
     <div id="tonight-content" class="mt-2"></div>
     ${!quickTonight && quickRouting?`<section class="tonight-trace" aria-label="意图识别与路由">
       <h3 class="font-bold">意图识别与路由</h3><small>本地规则</small>
@@ -2348,11 +2369,13 @@ function respondQuick(text) {
   const inCalendar=route()==='week';
   const date=inCalendar?calendarDate:scheduleDate().id;
   quickQuestion=text.trim();
+  if(matchesUrgentSymptoms(quickQuestion)) return activateUrgentHelp();
   quickDraft=null;
   quickDestination='';
   quickReply='';
   quickRouting=null;
   if(tonightIntent(quickQuestion)) {
+    quickAtExamples=false;
     handleTonightInput(quickQuestion);
     document.querySelector('#tonight-content [aria-live]')?.scrollIntoView({block:'nearest'});
     return;
@@ -2399,6 +2422,16 @@ Object.assign(actions,{
   'search-close':()=>document.getElementById('search-panel').close(),
   'quick-open':openQuickAssistant,
   'quick-close':closeQuickAssistant,
+  'quick-examples':()=>{
+    quickAtExamples=true; quickTonight=false; quickUrgentDemo=false;
+    quickQuestion=''; quickReply=''; quickRouting=null; quickDraft=null; quickDestination='';
+    renderQuickAssistant();
+    document.querySelector('#quick-example-list summary')?.focus();
+  },
+  'quick-resume-example':()=>{
+    quickAtExamples=false;
+    openQuickAssistant();
+  },
   'quick-create':()=>{
     const draft=quickDraft;
     if(!draft) return;
@@ -2879,6 +2912,7 @@ function confirmedTonightMeal() {
   return demo.day.workDate===scheduleDate().id && demo.day.meal.confirmed ? mealEnd() : null;
 }
 function commitTonightDraft() {
+  if(urgentSession) { if(document.getElementById('quick-panel').open) closeQuickAssistant(); return go('urgent-help'); }
   const task=tonightCurrent();
   const draft=task?.draft;
   if(!draft||task.draftEditing) return;
@@ -2925,6 +2959,8 @@ function commitTonightDraft() {
   renderTonightPanel();
 }
 function startTonightFromExample(index) {
+  if(quickAtExamples) tonightTask=null;
+  quickAtExamples=false;
   quickQuestion=tonightExamples[index]??'';
   quickReply=''; quickDraft=null; quickDestination='';
   handleTonightInput(quickQuestion);
@@ -3014,6 +3050,81 @@ document.addEventListener('toggle',event=>{
   const task=tonightCurrent();
   if(task && event.target.isConnected && event.target.id==='tonight-progress') task.expanded=event.target.open;
 },true);
+
+const urgentSessionKey='health-assistant-urgent-session';
+const urgentProtectedRoutes=new Set(['timer','feedback','plan','coordinate','change','change-review','result','adjust','adjust-natural','adjust-manual','week-edit','movement']);
+function readUrgentSession() {
+  try { return sessionStorage.getItem(urgentSessionKey)==='active'; } catch { return false; }
+}
+let urgentSession=readUrgentSession();
+let urgentOrigin='home';
+function setUrgentSession(active) {
+  urgentSession=active;
+  try {
+    if(active) sessionStorage.setItem(urgentSessionKey,'active');
+    else sessionStorage.removeItem(urgentSessionKey);
+  } catch {}
+}
+function matchesUrgentSymptoms(input) {
+  const text=input.replace(/\s+/g,'');
+  const chest='(?:胸痛|胸口(?:突然|一直|持续)?(?:痛|疼)|胸部(?:突然|持续)?(?:疼痛|疼|痛))';
+  const breath='(?:呼吸困难|呼吸不畅|喘不上气|喘不过气|透不过气|喘不动气|上不来气)';
+  const positive=pattern=>text.split(/[，。！？、；,.!?;]+/).some(part=>
+    new RegExp(pattern).test(part) && !new RegExp('(?:没有|没出现|并无|没有出现)'+pattern).test(part));
+  if(/^什么是|^(?:请)?科普|(?:测试|示例|案例)怎么写/.test(text) && !/现在|正在|刚刚/.test(text)) return false;
+  return positive(chest)&&positive(breath) ||
+    positive('(?:突然|持续|一直)(?:出现|感觉)?'+chest) ||
+    positive('(?:胸口|胸部)(?:突然|持续|一直)(?:痛|疼)') ||
+    positive('(?:突然|严重)(?:出现)?'+breath);
+}
+function stopUrgentRun(run) {
+  const timer=run.timerState;
+  if(!timer||!['running','paused'].includes(timer.phase)) return false;
+  run.timerState={...timer,phase:'ended',deadline:null,remaining:remaining(timer),riskInterrupted:true};
+  run.executionFeedback='未知';
+  return true;
+}
+function activateUrgentHelp() {
+  if(route()!=='urgent-help') urgentOrigin=urgentProtectedRoutes.has(route())?'home':route();
+  setUrgentSession(true);
+  refreshV02();
+  if(stopUrgentRun(state)) persist();
+  let changed=false;
+  for(const runs of Object.values(demo.execution)){
+    for(const run of Object.values(runs)) if(stopUrgentRun(run)) changed=true;
+  }
+  if(changed) persistV02();
+  tonightTask=null;
+  quickTonight=false; quickDraft=null; quickRouting=null; quickReply=''; quickDestination='';
+  demoDraft=null; recordAccess=null;
+  if(document.getElementById('quick-panel').open) closeQuickAssistant();
+  go('urgent-help');
+}
+function urgentHelpView() {
+  return page('立即寻求专业医疗帮助','home')+
+    `<div class="space-y-3"><section class="notice danger" role="alert">
+    <h2 class="font-bold">请停止运动，立即拨打当地急救电话</h2>
+    <p class="mt-2">已暂停本次运动流程。请立即联系急救服务，让专业人员判断和处理。</p>
+    <p class="mt-2 text-sm">如果你在中国大陆，可拨打 120。其他地区请使用当地急救号码。</p>
+    <a class="action primary mt-3 w-full" href="tel:120">中国大陆 · 拨打 120</a>
+    </section>
+    ${action('返回示例列表','urgent-return-examples','secondary','w-full')}</div>`;
+}
+Object.assign(views,{'urgent-help':urgentHelpView});
+Object.assign(actions,{
+  'report-discomfort':openQuickAssistant,
+  'urgent-demo':()=>{
+    quickUrgentDemo=true;
+    renderQuickAssistant();
+    document.querySelector('#quick-content [data-action="quick-examples"]')?.focus();
+  },
+  'urgent-return-examples':()=>{
+    quickAtExamples=true;
+    go(urgentOrigin);
+    openQuickAssistant();
+    document.querySelector('#quick-example-list summary')?.focus();
+  }
+});
 
 render();
 </script>
